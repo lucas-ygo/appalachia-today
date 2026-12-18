@@ -17,7 +17,10 @@ is older than the section's `maxAgeHours` (see `src/lib/sections.ts`).
 |---|---|---|---|
 | News & patch notes | `data/news.json` | Bethesda news JSON (see below) | live |
 | Nuke codes | `data/nuke-codes.json` | Nukacrypt GraphQL (see below) | live |
-| Events, Scoreboard, Daily Ops, Atomic Shop | — | TBD | coming soon |
+| Scoreboard / season | `data/season.json` | Fallout wiki MediaWiki API | proposed |
+| Events & reward pools | `data/events.json` | Wiki (evergreen list) + Bethesda news (live announcements) | proposed, partial |
+| Atomic Shop | `data/atomic-shop.json` | Bethesda monthly Atomic Shop article | proposed, partial |
+| Daily Ops / Expeditions | — | none found | no live source |
 
 ## Picks (verified 2026-12-18, approved by Lucas)
 
@@ -41,3 +44,32 @@ Scrapers: `scrapers/news.py`, `scrapers/nuke_codes.py` (shared helpers in `scrap
 - Caveats: this is the site's own app API, not a documented public one. Credit Nukacrypt on the page.
 - Frequency: every 4h with the shared cron (add a reset-day cron once the reset time is confirmed).
 - Fallback: none picked yet (other trackers not verified).
+
+## Proposed picks for remaining sections (researched 2026-12-18, NOT yet approved, do not build)
+
+Fallout wiki notes (apply to all wiki picks): API `https://fallout.fandom.com/api.php` works with a descriptive User-Agent (`action=parse&page=<Title>&prop=wikitext&format=json`, `action=query&list=search`). Content is CC BY-SA 3.0, so credit "Fallout Wiki (Fandom)" with a link and do not copy prose or images, only facts/dates. robots.txt returns 403 (Cloudflare), no ToS permission checked. Community-edited, so it can lag or be wrong. One request per page per run.
+
+### Scoreboard / season tracker: Fallout wiki (good)
+- `Fallout 76 seasons` page, section 5 ("Seasons") is a wikitable: season number, name, alongside-update, availability dates, days. The last row is the current season (now 27 "You're S.P.E.C.I.A.L.", Dec 1 2026 to March 2027, end date "?" until announced).
+- Season page (e.g. `You're SPECIAL (season)`): infobox has `began`, `ended`, `alongside`; section 2 "Rewards" lists rewards (verify its table format when building; it is only ~2 KB of wikitext so parse is cheap).
+- No source gives live player rank or per-day SCORE. Link to the wiki `Fallout 76 score` page for the SCORE-per-level and challenge detail instead.
+- Fallback: https://fallout.bethesda.net/en-US/seasons (301 redirect, not checked further).
+- Frequency: every 12h is plenty.
+
+### Events & reward pools: partial
+- Evergreen list: wiki `Fallout 76 public events` (also `Mutated public events`, `Fallout 76 community events`). Good for a static "events guide", not for "what is live now".
+- Live promos (double XP weekends, Free-to-Play, community events, event schedules) are only announced in Bethesda news articles, already fetched by `scrapers/news.py`. Cheapest approach: surface FO76 news items whose title matches event words (Event, Weekend, Double, Week, Season) in an "Announcements" strip. No structured live schedule or per-event reward-pool feed exists anywhere found.
+- Frequency: rides the news cron.
+
+### Atomic Shop rotation: partial
+- Bethesda publishes one "Atomic Shop Monthly Update: <Month> <Year>" article per month (found in the news JSON, e.g. 2026-12-01) listing the free Fallout 1st item, the free monthly plushie, and featured bundles per week. Pick: find the newest FO76 news item titled "Atomic Shop Monthly Update", fetch its `url` and parse the HTML text sections ("Week of December 1", "Featured Offers", ...). This is HTML scraping of a plain article, so expect it to break on layout change; keep the raw section text as a fallback and link out.
+- Gives monthly/weekly featured bundles only, not the full daily rotation or live prices.
+- Wiki `Atomic Shop/*` pages are mostly stale (last edits 2023 to Mar 2026), not a rotation source. Nukacrypt's GraphQL has no shop data (queries available: esm*, files, games, nukeCodes, patches, posts).
+- Frequency: daily is enough (new article monthly).
+
+### Daily Ops & Expeditions: no good source
+- Daily Ops rotate daily at 1:00pm Eastern with randomized mission and mutation, but nothing found publishes today's rotation (wiki `Daily Ops` and `Daily Ops/Variables` are evergreen descriptions only). Expeditions have no tracker found either.
+- Recommendation: a static Guides page (Uplink and Decryption descriptions, mutations list from `Daily Ops/Variables`, reset time) rather than a live section, or drop the live section.
+
+### Known issue seen while researching
+- The Bethesda news endpoint appears to ignore `offset` (every offset returned the same page of 4 FO76 items), so `news.py` likely only ever sees the latest page. Worth a separate check.
