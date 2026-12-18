@@ -1,0 +1,17 @@
+{
+  "name": "Appalachia Today",
+  "short_name": "Appalachia",
+  "description": "Unofficial Fallout 76 fan hub: events, nuke codes, Atomic Shop, Scoreboard, news and guides.",
+  "id": "/appalachia-today/",
+  "start_url": "/appalachia-today/",
+  "scope": "/appalachia-today/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#121a12",
+  "theme_color": "#121a12",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
