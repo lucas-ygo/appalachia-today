@@ -14,7 +14,8 @@ const pageTitle = title ? `${title} · Appalachia Today` : 'Appalachia Today';
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#121a12" />
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <title>{pageTitle}</title>
@@ -55,6 +56,9 @@ const pageTitle = title ? `${title} · Appalachia Today` : 'Appalachia Today';
         const open = btn.getAttribute('aria-expanded') !== 'true';
         btn.setAttribute('aria-expanded', String(open));
       });
+      const close = () => btn?.setAttribute('aria-expanded', 'false');
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+      document.addEventListener('click', (e) => { if (!(e.target as Element).closest('.site-header')) close(); });
     </script>
   </body>
 </html>
