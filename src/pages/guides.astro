@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import ComingSoon from '../components/ComingSoon.astro';
+import { sectionBySlug } from '../lib/sections';
+const s = sectionBySlug('guides');
+---
+<Base title={s.title} description={s.blurb}>
+  <h1>{s.title}</h1>
+  <p class="lede">{s.blurb}</p>
+  <ComingSoon what="Guides" />
+</Base>

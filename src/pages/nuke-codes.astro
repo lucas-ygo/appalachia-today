@@ -1,0 +1,23 @@
+---
+import SectionPage from '../components/SectionPage.astro';
+import { loadData } from '../lib/data';
+
+interface NukeCode { silo: string; code: string }
+const file = loadData<NukeCode>('nuke-codes');
+const validUntil = file?.valid_until as string | undefined;
+const items = file?.items ?? [];
+---
+<SectionPage slug="nuke-codes">
+  <div class="grid">
+    {items.map((c) => (
+      <div class="card code">
+        <h2>{c.silo}</h2>
+        <p class="digits">{c.code}</p>
+      </div>
+    ))}
+  </div>
+  {validUntil && <p class="lede">Codes reset <time datetime={validUntil}>{new Date(validUntil).toUTCString()}</time>.</p>}
+</SectionPage>
+<style>
+  .digits { font: 700 1.8rem/1.2 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .12em; color: var(--text) !important; }
+</style>

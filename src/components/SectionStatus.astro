@@ -1,0 +1,50 @@
+---
+// Shows when a section's data was last updated, and flags it as
+// "may be out of date" when the scraper reported a failure (`stale: true`)
+// or the file is older than `maxAgeHours`. Age is checked in the browser,
+// because the static page may be served long after it was built.
+import { loadData } from '../lib/data';
+
+interface Props {
+  data?: string;
+  maxAgeHours?: number;
+}
+const { data, maxAgeHours = 12 } = Astro.props;
+const file = data ? loadData(data) : undefined;
+---
+{data && (
+  file ? (
+    <p class="status" data-max-age-hours={maxAgeHours} data-stale={file.stale ? 'true' : undefined}>
+      <span>Last updated <time datetime={file.updated_at}>{new Date(file.updated_at).toUTCString()}</time></span>
+      <span class="flag" hidden>May be out of date</span>
+    </p>
+  ) : (
+    <p class="status"><span>No data yet</span></p>
+  )
+)}
+
+<script>
+  const fmt = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+  for (const el of document.querySelectorAll<HTMLElement>('.status[data-max-age-hours]')) {
+    const time = el.querySelector('time');
+    const flag = el.querySelector<HTMLElement>('.flag');
+    if (!time || !flag) continue;
+    const updated = new Date(time.dateTime);
+    if (Number.isNaN(updated.getTime())) { flag.hidden = false; continue; }
+    time.textContent = fmt.format(updated);
+    const ageHours = (Date.now() - updated.getTime()) / 36e5;
+    if (el.dataset.stale === 'true' || ageHours > Number(el.dataset.maxAgeHours)) flag.hidden = false;
+  }
+</script>
+
+<style>
+  .status {
+    display: flex; flex-wrap: wrap; gap: .5rem; align-items: center;
+    font-size: .85rem; color: var(--muted); margin: 0 0 1rem;
+  }
+  .flag {
+    background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn);
+    border-radius: 999px; padding: .1rem .6rem; font-weight: 600;
+  }
+  .flag[hidden] { display: none; }
+</style>
