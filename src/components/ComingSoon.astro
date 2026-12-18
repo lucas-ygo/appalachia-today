@@ -1,0 +1,13 @@
+---
+interface Props { what?: string }
+const { what = 'This section' } = Astro.props;
+---
+<div class="soon">
+  <p class="tag">Coming soon</p>
+  <p>{what} isn't wired to a data source yet. Once its scraper is running, it will update itself automatically.</p>
+</div>
+<style>
+  .soon { border: 1px dashed var(--line); border-radius: var(--radius); padding: 1.25rem; background: var(--panel); }
+  .tag { margin: 0 0 .25rem; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; }
+  .soon p:last-child { margin: 0; color: var(--muted); }
+</style>

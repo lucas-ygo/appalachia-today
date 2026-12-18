@@ -1,0 +1,23 @@
+---
+import SectionPage from '../components/SectionPage.astro';
+import { loadData } from '../lib/data';
+
+interface NewsItem { title: string; url: string; published?: string; summary?: string; kind?: string }
+const items = loadData<NewsItem>('news')?.items ?? [];
+---
+<SectionPage slug="news">
+  <ul class="news">
+    {items.map((n) => (
+      <li class="card">
+        <h2><a href={n.url} rel="noopener" target="_blank">{n.title}</a></h2>
+        {n.published && <p><time datetime={n.published}>{new Date(n.published).toDateString()}</time>{n.kind && ` · ${n.kind}`}</p>}
+        {n.summary && <p>{n.summary}</p>}
+      </li>
+    ))}
+  </ul>
+</SectionPage>
+<style>
+  .news { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+  .news h2 a { color: inherit; text-decoration: none; }
+  .news h2 a:hover { text-decoration: underline; }
+</style>

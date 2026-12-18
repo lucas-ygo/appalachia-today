@@ -1,0 +1,56 @@
+:root {
+  --bg: #0f140f;
+  --panel: #172017;
+  --line: #2c3a2c;
+  --text: #e4ecd9;
+  --muted: #9aab92;
+  --accent: #9fe870;
+  --warn: #ffb547;
+  --warn-bg: #3a2a10;
+  --radius: 10px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh; display: flex; flex-direction: column;
+}
+a { color: var(--accent); }
+.wrap { width: min(1100px, 100% - 2rem); margin-inline: auto; }
+main { flex: 1; padding: 1.5rem 0 3rem; }
+h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin: 0 0 .25rem; line-height: 1.2; }
+.lede { color: var(--muted); margin: 0 0 .75rem; }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--panel); padding: .5rem; z-index: 10; }
+
+.site-header { border-bottom: 1px solid var(--line); background: #121a12; position: sticky; top: 0; z-index: 5; }
+.header-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; }
+.brand { font-weight: 800; letter-spacing: .02em; text-decoration: none; color: var(--text); font-size: 1.15rem; }
+.brand span { color: var(--accent); }
+
+.menu-btn { font: inherit; color: var(--text); background: none; cursor: pointer; padding: .4rem .8rem; border: 1px solid var(--line); border-radius: 8px; }
+.site-nav { display: none; position: absolute; right: 1rem; left: 1rem; top: 3.5rem; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: .5rem; }
+.menu-btn[aria-expanded="true"] + .site-nav { display: block; }
+nav ul { list-style: none; margin: 0; padding: 0; }
+nav a { display: block; padding: .55rem .75rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+nav a:hover { background: var(--line); }
+nav a[aria-current="page"] { color: var(--accent); font-weight: 700; }
+
+@media (min-width: 860px) {
+  .menu-btn { display: none; }
+  .site-nav { display: block; position: static; background: none; border: 0; padding: 0; }
+  nav ul { display: flex; gap: .15rem; }
+  nav a { padding: .4rem .6rem; font-size: .95rem; }
+}
+
+.grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1.25rem; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; text-decoration: none; color: var(--text); display: block; }
+a.card:hover { border-color: var(--accent); }
+.card h2 { font-size: 1.1rem; margin: 0 0 .3rem; color: var(--accent); }
+.card p { margin: 0 0 .5rem; color: var(--muted); }
+
+.site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; padding: 1.25rem 0 2rem; }
+.site-footer p { margin: .4rem 0; }

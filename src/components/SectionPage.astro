@@ -1,0 +1,20 @@
+---
+// Standard page for a data-backed section: heading, status line, then either
+// the page's own content (slot) or a "coming soon" stub when no data exists yet.
+import Base from '../layouts/Base.astro';
+import SectionStatus from './SectionStatus.astro';
+import ComingSoon from './ComingSoon.astro';
+import { sectionBySlug } from '../lib/sections';
+import { loadData } from '../lib/data';
+
+interface Props { slug: string }
+const section = sectionBySlug(Astro.props.slug);
+const file = section.data ? loadData(section.data) : undefined;
+const hasData = !!file && Astro.slots.has('default');
+---
+<Base title={section.title} description={section.blurb}>
+  <h1>{section.title}</h1>
+  <p class="lede">{section.blurb}</p>
+  <SectionStatus data={section.data} maxAgeHours={section.maxAgeHours} />
+  {hasData ? <slot /> : <ComingSoon what={section.title} />}
+</Base>
