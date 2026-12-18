@@ -7,6 +7,10 @@ interface Row { item: string; price: string; date?: string | null; date_text?: s
 interface Week { week: string; note?: string; featured: Row[]; daily: Row[] }
 const file = loadData<Week>('atomic-shop');
 const weeks = file?.items ?? [];
+// Build-time guess of the current week (the script below corrects it in the browser).
+const toMs = (d?: string | null) => (d ? Date.parse(d + ' 12:00 UTC') : NaN);
+let currentIdx = weeks.findIndex((w) => Date.now() <= toMs(w.daily[w.daily.length - 1]?.date) + 86400000);
+if (currentIdx < 0) currentIdx = weeks.length - 1;
 const perks = (file?.perks as { title: string; text: string }[] | undefined) ?? [];
 ---
 <SectionPage slug="atomic-shop">
@@ -16,22 +20,44 @@ const perks = (file?.perks as { title: string; text: string }[] | undefined) ?? 
       {perks.map((p) => <div class="card"><h3>{p.title}</h3><p>{p.text}</p></div>)}
     </div>
   )}
-  {weeks.map((w) => (
-    <section>
-      <h2>{w.week}</h2>
-      {w.note && <p class="note">{w.note}</p>}
-      <div class="cols">
-        <table><caption>Featured offers</caption><thead><tr><th>Item</th><th>Atoms</th></tr></thead>
-          <tbody>{w.featured.map((r) => <tr><td>{r.item}</td><td>{r.price}</td></tr>)}</tbody></table>
-        <table><caption>Daily deals</caption><thead><tr><th>Item</th><th>Atoms</th><th>Date</th></tr></thead>
-          <tbody>{w.daily.map((r) => <tr><td>{r.item}</td><td>{r.price}</td><td>{r.date_text}</td></tr>)}</tbody></table>
-      </div>
-    </section>
-  ))}
+  <div class="weeks">
+    {weeks.map((w) => (
+      <details class="week" data-first={w.daily[0]?.date ?? ''} data-last={w.daily[w.daily.length - 1]?.date ?? ''} open={w === weeks[currentIdx]}>
+        <summary><h2>{w.week} <span class="badge" hidden>This week</span></h2></summary>
+        {w.note && <p class="note">{w.note}</p>}
+        <div class="cols">
+          <table><caption>Featured offers</caption><thead><tr><th>Item</th><th>Atoms</th></tr></thead>
+            <tbody>{w.featured.map((r) => <tr><td>{r.item}</td><td>{r.price}</td></tr>)}</tbody></table>
+          <table><caption>Daily deals</caption><thead><tr><th>Item</th><th>Atoms</th><th>Date</th></tr></thead>
+            <tbody>{w.daily.map((r) => <tr data-date={r.date ?? ''}><td>{r.item}</td><td>{r.price}</td><td>{r.date_text}</td></tr>)}</tbody></table>
+        </div>
+      </details>
+    ))}
+  </div>
   <p class="note">Source: <a href={file?.article_url as string}>{file?.article_title as string}</a> on fallout.bethesda.net. Unofficial; prices and offers belong to Bethesda.</p>
 </SectionPage>
+<script>
+  // Shop day rolls over at 12:00 ET: shift now back 12h and read the New York date.
+  const today = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: 'long', day: 'numeric' }).format(new Date(Date.now() - 12 * 3600 * 1000));
+  const ms = (d: string) => Date.parse(d + ' 12:00 UTC');
+  const weeks = [...document.querySelectorAll<HTMLDetailsElement>('.week')];
+  const t = ms(today);
+  let cur = weeks.find((w) => w.dataset.first && t >= ms(w.dataset.first) && t <= ms(w.dataset.last!)) ?? weeks.find((w) => w.open);
+  for (const w of weeks) {
+    const isCur = w === cur;
+    w.open = isCur;
+    w.style.order = isCur ? '-1' : '0';
+    w.querySelector<HTMLElement>('.badge')!.hidden = !isCur;
+    for (const tr of w.querySelectorAll<HTMLElement>('tr[data-date]')) tr.classList.toggle('today', isCur && tr.dataset.date === today);
+  }
+</script>
 <style>
-  section { margin-top: 1.5rem; }
+  .weeks { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.25rem; }
+  .week { border: 1px solid var(--line); border-radius: var(--radius); padding: .6rem 1rem; background: var(--panel); }
+  .week:not([open]) { opacity: .75; }
+  summary { cursor: pointer; } summary h2 { display: inline; font-size: 1.1rem; }
+  .badge { background: var(--accent); color: var(--bg); font-size: .7rem; padding: .1rem .5rem; border-radius: 99px; vertical-align: middle; }
+  tr.today td { background: rgba(255,255,255,.08); font-weight: 700; }
   .cols { display: grid; gap: 1rem; grid-template-columns: 1fr; }
   @media (min-width: 800px) { .cols { grid-template-columns: 1fr 1fr; } }
   table { width: 100%; border-collapse: collapse; font-size: .95rem; }
