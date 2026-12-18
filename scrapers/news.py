@@ -2,17 +2,19 @@
 import re
 from common import http, run
 
-BASE = "https://fallout.bethesda.net/_api/v1/components/news?tag=&games=&exclude=&offset={}&locale=en-US"
-WANT, MAX_PAGES = 20, 8
+BASE = "https://fallout.bethesda.net/_api/v1/components/news?tag={}&games=&exclude=&offset=0&locale=en-US"
+# The endpoint ignores `offset` and returns only the latest ~6 articles per query, so we query
+# several tags (verified: "" = all, news, patchnotes, atomic-shop) and merge/dedupe by URL.
+TAGS = ["", "news", "patchnotes"]
+WANT = 30
 
 
 def build():
-    items, offset = [], 0
-    for _ in range(MAX_PAGES):
-        page = http(BASE.format(offset))
-        arts = page["articles"]
-        for a in arts:
-            if a.get("game") == "Fallout 76" and a.get("title") and a.get("url"):
+    seen, items = set(), []
+    for tag in TAGS:
+        for a in http(BASE.format(tag))["articles"]:
+            if a.get("game") == "Fallout 76" and a.get("title") and a.get("url") and a["url"] not in seen:
+                seen.add(a["url"])
                 items.append({
                     "title": a["title"].strip(),
                     "url": a["url"],
@@ -20,9 +22,7 @@ def build():
                     "summary": (a.get("blurb") or "").strip(),
                     "kind": "Patch notes" if re.search(r"patch notes|update notes", a["title"], re.I) else "News",
                 })
-        offset += len(arts)
-        if len(items) >= WANT or not page.get("hasMore") or not arts:
-            break
+    items.sort(key=lambda i: i["published"] or "", reverse=True)
     return {"items": items[:WANT]}
 
 

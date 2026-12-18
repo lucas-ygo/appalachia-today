@@ -1,4 +1,44 @@
 ---
 import SectionPage from '../components/SectionPage.astro';
+import { loadData } from '../lib/data';
+
+interface Season { number: number; name: string; update: string; starts: string; ends: string | null; ends_text: string; wiki_page?: string }
+const file = loadData<Season>('scoreboard');
+const cur = file?.current as (Season & { wiki_url?: string }) | undefined;
+const items = [...(file?.items ?? [])].reverse();
+const fmt = (iso: string | null) => iso ? new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : '';
 ---
-<SectionPage slug="scoreboard" />
+<SectionPage slug="scoreboard">
+  {cur && (
+    <div class="card cur" data-start={cur.starts} data-end={cur.ends ?? ''}>
+      <p class="tag">Current season {cur.number}</p>
+      <h2>{cur.name}</h2>
+      <p>Began {fmt(cur.starts)} with the {cur.update} update. Ends {cur.ends ? fmt(cur.ends) : `${cur.ends_text || 'TBA'} (date not announced yet)`}.</p>
+      <p class="left" hidden></p>
+      {cur.wiki_url && <p><a href={cur.wiki_url}>Season page and rewards on the Fallout Wiki →</a></p>}
+    </div>
+  )}
+  <h2 class="sub">Recent seasons</h2>
+  <table>
+    <thead><tr><th>#</th><th>Season</th><th>Update</th><th>Dates</th></tr></thead>
+    <tbody>{items.map((s) => <tr><td>{s.number}</td><td>{s.name}</td><td>{s.update}</td><td>{fmt(s.starts)} to {s.ends ? fmt(s.ends) : s.ends_text || 'TBA'}</td></tr>)}</tbody>
+  </table>
+  <p class="note">Season data from the <a href="https://fallout.fandom.com/wiki/Fallout_76_seasons">Fallout Wiki</a> (CC BY-SA 3.0). Per-level rewards and live rank are not available from any public feed; see the wiki season page.</p>
+</SectionPage>
+<script>
+  const el = document.querySelector<HTMLElement>('.cur');
+  if (el?.dataset.end) {
+    const days = Math.ceil((Date.parse(el.dataset.end + 'T00:00:00Z') - Date.now()) / 86400000);
+    const p = el.querySelector<HTMLElement>('.left')!;
+    p.textContent = days > 0 ? `${days} day${days === 1 ? '' : 's'} left.` : 'This season has ended.';
+    p.hidden = false;
+  }
+</script>
+<style>
+  .tag { margin: 0 0 .25rem; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; }
+  .sub { margin-top: 1.5rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  th, td { text-align: left; padding: .4rem .5rem; border-top: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; }
+  .note { color: var(--muted); font-size: .9rem; }
+</style>

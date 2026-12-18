@@ -17,10 +17,10 @@ is older than the section's `maxAgeHours` (see `src/lib/sections.ts`).
 |---|---|---|---|
 | News & patch notes | `data/news.json` | Bethesda news JSON (see below) | live |
 | Nuke codes | `data/nuke-codes.json` | Nukacrypt GraphQL (see below) | live |
-| Scoreboard / season | `data/season.json` | Fallout wiki MediaWiki API | proposed |
-| Events & reward pools | `data/events.json` | Wiki (evergreen list) + Bethesda news (live announcements) | proposed, partial |
-| Atomic Shop | `data/atomic-shop.json` | Bethesda monthly Atomic Shop article | proposed, partial |
-| Daily Ops / Expeditions | — | none found | no live source |
+| Scoreboard / season | `data/scoreboard.json` | Fallout wiki MediaWiki API | live (`scrapers/season.py`) |
+| Events & reward pools | `data/events.json` | Wiki event list + news announcements (from news.json) | live, partial (`scrapers/events.py`) |
+| Atomic Shop | `data/atomic-shop.json` | Bethesda monthly Atomic Shop article | live (`scrapers/atomic_shop.py`) |
+| Daily Ops / Expeditions | — | none | static guide page |
 
 ## Picks (verified 2026-12-18, approved by Lucas)
 
@@ -45,7 +45,7 @@ Scrapers: `scrapers/news.py`, `scrapers/nuke_codes.py` (shared helpers in `scrap
 - Frequency: every 4h with the shared cron (add a reset-day cron once the reset time is confirmed).
 - Fallback: none picked yet (other trackers not verified).
 
-## Proposed picks for remaining sections (researched 2026-12-18, NOT yet approved, do not build)
+## Picks for remaining sections (researched 2026-12-18, approved by Lucas, built)
 
 Fallout wiki notes (apply to all wiki picks): API `https://fallout.fandom.com/api.php` works with a descriptive User-Agent (`action=parse&page=<Title>&prop=wikitext&format=json`, `action=query&list=search`). Content is CC BY-SA 3.0, so credit "Fallout Wiki (Fandom)" with a link and do not copy prose or images, only facts/dates. robots.txt returns 403 (Cloudflare), no ToS permission checked. Community-edited, so it can lag or be wrong. One request per page per run.
 
@@ -73,3 +73,9 @@ Fallout wiki notes (apply to all wiki picks): API `https://fallout.fandom.com/ap
 
 ### Known issue seen while researching
 - The Bethesda news endpoint appears to ignore `offset` (every offset returned the same page of 4 FO76 items), so `news.py` likely only ever sees the latest page. Worth a separate check.
+
+### Implementation notes (built 2026-12-18)
+- News: the endpoint ignores `offset` entirely (and `exclude`, `page`, `limit`), returning only the latest 6 articles per query. The old pager re-read the same page, producing duplicates. `news.py` now queries tags `""`, `news`, `patchnotes` and dedupes by URL. Other working tag: `atomic-shop`. The `games=` filter returns nothing for any value tried.
+- Season (`season.py`): parses the wikitable in section 5 of "Fallout 76 seasons". The current season is the highest number. The wiki's Rewards section for season 27 is an empty "Section needed" stub, so rewards are link-out only. Skips itself if the file is under 11h old.
+- Events (`events.py`): parses the wikitable in section 3 of "Fallout 76 public events" (name, location). Page layout changes would trip the validator (needs 15+ events). Skips if file under 23h old. The page's announcements strip filters news.json by title keywords at build time.
+- Atomic Shop (`atomic_shop.py`): finds the newest "Monthly Update" via the news endpoint `tag=atomic-shop`, then parses the article HTML with `html.parser` (h3 "Week of …" > h4 "Featured Offers"/"Weekly Offers" > tables; Fallout 1st and plushie perks are the h4s before the first week). Daily deals have dates, so the front end (`TodayDeal.astro`) picks today's deal in the browser (deal day rolls over at 12:00 ET). A day with no matching row shows nothing.

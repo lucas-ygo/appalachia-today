@@ -1,0 +1,72 @@
+{
+  "updated_at": "2026-12-18T17:30:05Z",
+  "stale": false,
+  "source": "https://fallout.fandom.com/wiki/Fallout_76_seasons",
+  "current": {
+    "number": 27,
+    "name": "You're S.P.E.C.I.A.L.",
+    "update": "World Pets",
+    "wiki_page": "You're SPECIAL (season)",
+    "starts": "2026-12-01",
+    "ends": null,
+    "ends_text": "March 2027",
+    "wiki_url": "https://fallout.fandom.com/wiki/You're_SPECIAL_(season)"
+  },
+  "items": [
+    {
+      "number": 22,
+      "name": "Appalachian Modern Living",
+      "update": "C.A.M.P. Revamp",
+      "wiki_page": "Appalachian Modern Living",
+      "starts": "2025-09-02",
+      "ends": "2025-12-02",
+      "ends_text": "December 2, 2025"
+    },
+    {
+      "number": 23,
+      "name": "Blood x Rust",
+      "update": "Burning Springs",
+      "wiki_page": "Blood x Rust",
+      "starts": "2025-12-02",
+      "ends": "2026-03-03",
+      "ends_text": "March 3, 2026"
+    },
+    {
+      "number": 24,
+      "name": "Cryptids from Beyond the Cosmos",
+      "update": "The Backwoods",
+      "wiki_page": "Cryptids from Beyond the Cosmos",
+      "starts": "2026-03-03",
+      "ends": "2026-06-02",
+      "ends_text": "June 2, 2026"
+    },
+    {
+      "number": 25,
+      "name": "Appalachia Under Siege",
+      "update": "Infestations",
+      "wiki_page": "Appalachia Under Siege",
+      "starts": "2026-06-02",
+      "ends": "2026-09-15",
+      "ends_text": "September 15, 2026"
+    },
+    {
+      "number": 26,
+      "name": "Beware the Blood Moon",
+      "update": "The Slasher",
+      "wiki_page": "Beware the Blood Moon",
+      "starts": "2026-09-15",
+      "ends": "2026-12-01",
+      "ends_text": "December 1, 2026"
+    },
+    {
+      "number": 27,
+      "name": "You're S.P.E.C.I.A.L.",
+      "update": "World Pets",
+      "wiki_page": "You're SPECIAL (season)",
+      "starts": "2026-12-01",
+      "ends": null,
+      "ends_text": "March 2027"
+    }
+  ],
+  "rewards_note": "Reward lists are not machine-readable on the wiki; link out to the season page."
+}

@@ -1,0 +1,438 @@
+{
+  "updated_at": "2026-12-18T17:30:25Z",
+  "stale": false,
+  "source": "https://fallout.bethesda.net/en/news (tag atomic-shop)",
+  "article_title": "Atomic Shop Monthly Update: December 2026",
+  "article_url": "https://fallout.bethesda.net/en-US/news/atomic-shop-monthly-update-december-2026",
+  "article_date": "2026-12-01T17:00:00.000Z",
+  "perks": [
+    {
+      "title": "Fallout 1st – December",
+      "text": "From December 1 – January 5, claim your free Drill Transport Survival Tent in the Atomic Shop."
+    },
+    {
+      "title": "FREE Plushie – December",
+      "text": "Each month you’ll be able to claim a new Alotolotl plushie from the Atomic Shop that coincides with the Monthly Axolotl you can catch in-game!"
+    }
+  ],
+  "items": [
+    {
+      "week": "Week of December 1",
+      "featured": [
+        {
+          "item": "Pet Day Care Bundle",
+          "price": "1800"
+        },
+        {
+          "item": "Pet Adoption Bundle",
+          "price": "4000"
+        },
+        {
+          "item": "Mr Fuzzy Pet Daycare",
+          "price": "700"
+        },
+        {
+          "item": "Black German Shepherd",
+          "price": "FREE!"
+        },
+        {
+          "item": "Mr Fuzzy Chew Toy",
+          "price": "500"
+        },
+        {
+          "item": "Tracking Collar (Dog)",
+          "price": "500"
+        },
+        {
+          "item": "Mr. Fuzzy Pet Daycare Neon Sign",
+          "price": "350"
+        },
+        {
+          "item": "Pet Toy Crate Stashbox",
+          "price": "500"
+        }
+      ],
+      "daily": [
+        {
+          "item": "Summerville Fancy Camera Paint",
+          "price": "150 (50% off!)",
+          "date": "December 1, 2026",
+          "date_text": "December 1"
+        },
+        {
+          "item": "Modern Fireplace",
+          "price": "250 (50% off!)",
+          "date": "December 2, 2026",
+          "date_text": "December 2"
+        },
+        {
+          "item": "Tickled Pink Gauss Minigun Paint",
+          "price": "250 (50% off!)",
+          "date": "December 3, 2026",
+          "date_text": "December 3"
+        },
+        {
+          "item": "Mudflap Hat Set",
+          "price": "150 (50% off!)",
+          "date": "December 4, 2026",
+          "date_text": "December 4"
+        },
+        {
+          "item": "Red Shingle Wallpaper",
+          "price": "200 (50% off!)",
+          "date": "December 5, 2026",
+          "date_text": "December 5"
+        },
+        {
+          "item": "Deathclaw Helmet",
+          "price": "250 (50% off!)",
+          "date": "December 6, 2026",
+          "date_text": "December 6"
+        },
+        {
+          "item": "Camouflage Power Armor Paint Set",
+          "price": "600 (50% off!)",
+          "date": "December 7, 2026",
+          "date_text": "December 7"
+        }
+      ],
+      "note": "Starting December 1, the Pet Day Care Bundle is available in the shop for a limited time! Be sure to claim your FREE Black German Shepherd pet for your adventures!"
+    },
+    {
+      "week": "Week of December 8",
+      "featured": [
+        {
+          "item": "Wasteland Holiday Bundle",
+          "price": "1800"
+        },
+        {
+          "item": "Tree of Spoils",
+          "price": "700"
+        },
+        {
+          "item": "Christmas Radstags (x2)",
+          "price": "500"
+        },
+        {
+          "item": "Raider Snowman",
+          "price": "500"
+        },
+        {
+          "item": "Christmas Raider Cages (x3)",
+          "price": "500"
+        },
+        {
+          "item": "Contemporary C.A.M.P. Bundle (Fallout 1st)",
+          "price": "600 (50% off!)"
+        },
+        {
+          "item": "Warhead Power Armor Paint (Fallout 1st)",
+          "price": "600 (50% off!)"
+        }
+      ],
+      "daily": [
+        {
+          "item": "Winter Wasteland Photomode Frame Set",
+          "price": "125 (50% off!)",
+          "date": "December 8, 2026",
+          "date_text": "December 8"
+        },
+        {
+          "item": "Responders Rescue Backpack",
+          "price": "250 (50% off!)",
+          "date": "December 9, 2026",
+          "date_text": "December 9"
+        },
+        {
+          "item": "Independence Sword",
+          "price": "250 (50% off!)",
+          "date": "December 10, 2026",
+          "date_text": "December 10"
+        },
+        {
+          "item": "Winter Man Fasnacht Mask Backpack Flair",
+          "price": "125 (50% off!)",
+          "date": "December 11, 2026",
+          "date_text": "December 11"
+        },
+        {
+          "item": "Matchstick Hat",
+          "price": "150 (50% off!)",
+          "date": "December 12, 2026",
+          "date_text": "December 12"
+        },
+        {
+          "item": "Steel Forge Power Armor Station",
+          "price": "350 (50% off!)",
+          "date": "December 13, 2026",
+          "date_text": "December 13"
+        },
+        {
+          "item": "Steel Reign Power Armor Paint",
+          "price": "600 (50% off!)",
+          "date": "December 14, 2026",
+          "date_text": "December 14"
+        }
+      ],
+      "note": "Starting December 8, the Wasteland Holiday Bundle is available in the shop for a limited time!"
+    },
+    {
+      "week": "Week of December 15",
+      "featured": [
+        {
+          "item": "Mountain Army Base Bundle",
+          "price": "1800"
+        },
+        {
+          "item": "Mountain Base Shelter",
+          "price": "1500"
+        },
+        {
+          "item": "US Army Planning Table",
+          "price": "500"
+        },
+        {
+          "item": "Army Barricades",
+          "price": "500"
+        },
+        {
+          "item": "Defenses Online Bundle",
+          "price": "1800"
+        },
+        {
+          "item": "Night Watch Bundle",
+          "price": "1200"
+        },
+        {
+          "item": "Military Intel Officer Uniform w/ Beret and Dress Cover",
+          "price": "640 (20% off!)"
+        },
+        {
+          "item": "Screaming Eagle Paint (HMAR)",
+          "price": "400 (20% off!)"
+        },
+        {
+          "item": "Lady Liberty Prime Power Armor Paint Set",
+          "price": "1440 (20% off!)"
+        }
+      ],
+      "daily": [
+        {
+          "item": "Super Angry Emote",
+          "price": "125 (50% off!)",
+          "date": "December 15, 2026",
+          "date_text": "December 15"
+        },
+        {
+          "item": "Red Rocket Mini Mart Vending Machine",
+          "price": "250 (50% off!)",
+          "date": "December 16, 2026",
+          "date_text": "December 16"
+        },
+        {
+          "item": "Enclave Light Machine Gun Paint",
+          "price": "250 (50% off!)",
+          "date": "December 17, 2026",
+          "date_text": "December 17"
+        },
+        {
+          "item": "Union Outfit",
+          "price": "350 (50% off!)",
+          "date": "December 18, 2026",
+          "date_text": "December 18"
+        },
+        {
+          "item": "Two-Piece Pajamas",
+          "price": "300 (50% off!)",
+          "date": "December 19, 2026",
+          "date_text": "December 19"
+        },
+        {
+          "item": "Busted Radio",
+          "price": "150 (50% off!)",
+          "date": "December 20, 2026",
+          "date_text": "December 20"
+        },
+        {
+          "item": "Alien Invader Power Armor Paint",
+          "price": "600 (50% off!)",
+          "date": "December 21, 2026",
+          "date_text": "December 21"
+        }
+      ],
+      "note": "Starting December 15, the Mountain Army Base Bundle is available in the shop for a limited time!"
+    },
+    {
+      "week": "Week of December 22",
+      "featured": [
+        {
+          "item": "RobCo Christmas Bundle",
+          "price": "1500"
+        },
+        {
+          "item": "RobCo Mall Santa",
+          "price": "700"
+        },
+        {
+          "item": "Christmas Presents (x3)",
+          "price": "500"
+        },
+        {
+          "item": "Candy Cane Velvet Ropes",
+          "price": "500"
+        },
+        {
+          "item": "Santa's Slay Power Armor Paint Set",
+          "price": "960 (20% off!)"
+        },
+        {
+          "item": "Mechanical Feline Bundle",
+          "price": "1800"
+        },
+        {
+          "item": "Robot Enthusiast Bundle",
+          "price": "1800"
+        },
+        {
+          "item": "Emergency Technician Repair Bot",
+          "price": "560 (20% off!)"
+        },
+        {
+          "item": "Cardboard Robot Costume & Helmet",
+          "price": "560 (20% off!)"
+        }
+      ],
+      "daily": [
+        {
+          "item": "Safety First Frame",
+          "price": "125 (50% off!)",
+          "date": "December 22, 2026",
+          "date_text": "December 22"
+        },
+        {
+          "item": "Tire Toilet Outhouse",
+          "price": "150 (50% off!)",
+          "date": "December 23, 2026",
+          "date_text": "December 23"
+        },
+        {
+          "item": "Stanley (Grognak Axe)",
+          "price": "250 (50% off!)",
+          "date": "December 24, 2026",
+          "date_text": "December 24"
+        },
+        {
+          "item": "RobCo Jumpsuit",
+          "price": "300 (50% off!)",
+          "date": "December 25, 2026",
+          "date_text": "December 25"
+        },
+        {
+          "item": "Dancer Pose",
+          "price": "125 (50% off!)",
+          "date": "December 26, 2026",
+          "date_text": "December 26"
+        },
+        {
+          "item": "Mass Marketing Bundle",
+          "price": "500 (50% off!)",
+          "date": "December 27, 2026",
+          "date_text": "December 27"
+        },
+        {
+          "item": "H.A.R.E. Power Armor Model",
+          "price": "700 (50% off!)",
+          "date": "December 28, 2026",
+          "date_text": "December 28"
+        }
+      ],
+      "note": "Starting December 22, the RobCo Christmas Bundle is available in the shop for a limited time!"
+    },
+    {
+      "week": "Week of December 29",
+      "featured": [
+        {
+          "item": "Quantum Bundle",
+          "price": "1800"
+        },
+        {
+          "item": "Sizzling Isotope Paint (Gatling Plasma)",
+          "price": "700"
+        },
+        {
+          "item": "Sizzling Isotope Jetpack",
+          "price": "700"
+        },
+        {
+          "item": "Nuka-Cola Quantun Weapon Display",
+          "price": "500"
+        },
+        {
+          "item": "Nuka-Cola Quantun Weapon Workbench",
+          "price": "500"
+        },
+        {
+          "item": "Nuka-Cola Quantun Tinkers Workbench",
+          "price": "500"
+        },
+        {
+          "item": "Gleaming Soda Bundle",
+          "price": "1200"
+        },
+        {
+          "item": "Bright Lights Bundle",
+          "price": "1000"
+        },
+        {
+          "item": "Fill 'Er Up Bundle",
+          "price": "1440 (20% off!)"
+        }
+      ],
+      "daily": [
+        {
+          "item": "Military Huddle Pose Set",
+          "price": "150 (50% off!)",
+          "date": "December 29, 2026",
+          "date_text": "December 29"
+        },
+        {
+          "item": "Princess Castle Bed",
+          "price": "250 (50% off!)",
+          "date": "December 30, 2026",
+          "date_text": "December 30"
+        },
+        {
+          "item": "8 Ball Backpack Flair",
+          "price": "125 (50% off!)",
+          "date": "December 31, 2026",
+          "date_text": "December 31"
+        },
+        {
+          "item": "Exploring Frame",
+          "price": "125 (50% off!)",
+          "date": "January 1, 2027",
+          "date_text": "January 1"
+        },
+        {
+          "item": "K.D. Inkwell Outfit",
+          "price": "250 (50% off!)",
+          "date": "January 2, 2027",
+          "date_text": "January 2"
+        },
+        {
+          "item": "Hammock",
+          "price": "150 (50% off!)",
+          "date": "January 3, 2027",
+          "date_text": "January 3"
+        },
+        {
+          "item": "Astroturf Floor and Foundations",
+          "price": "300 (50% off!)",
+          "date": "January 4, 2027",
+          "date_text": "January 4"
+        }
+      ],
+      "note": "Starting December 29, the Quantum Bundle is available in the shop for a limited time!"
+    }
+  ]
+}

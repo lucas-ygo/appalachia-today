@@ -1,0 +1,59 @@
+"""Current season -> data/scoreboard.json. Source: Fallout wiki (CC BY-SA), see docs/SOURCES.md."""
+import re
+from datetime import datetime
+from common import wikitext, wiki_url, unlink, run, recent
+
+MONTHS = {m: i for i, m in enumerate(["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], 1)}
+
+
+def parse_date(t):
+    m = re.search(r"([A-Z][a-z]+)\s+(\d{1,2}),\s*(\d{4})", t)
+    return f"{m[3]}-{MONTHS[m[1]]:02d}-{int(m[2]):02d}" if m else None
+
+
+def link_target(cell):
+    m = re.search(r"\[\[([^\]|]+)", cell)
+    return m[1].strip() if m else None
+
+
+def build():
+    text = wikitext("Fallout 76 seasons", 5)
+    rows = []
+    for chunk in text.split("\n|-")[1:]:
+        cells = [c.split("|", 1)[-1] if c.lstrip().startswith("style") else c.lstrip("|") for c in re.split(r"\n\|", chunk)[1:]]
+        cells = [re.sub(r"^[^|\[\]{}]*style=[^|]*\|", "", c).strip() for c in cells]
+        if len(cells) < 4 or not cells[0].strip().isdigit():
+            continue
+        dates = cells[3]
+        parts = re.split(r"\s+-\s+", dates)
+        rows.append({
+            "number": int(cells[0]),
+            "name": unlink(cells[1]),
+            "update": unlink(cells[2]),
+            "wiki_page": link_target(cells[1]),
+            "starts": parse_date(parts[0]),
+            "ends": parse_date(parts[1]) if len(parts) > 1 else None,
+            "ends_text": unlink(parts[1]) if len(parts) > 1 else "",
+        })
+    rows.sort(key=lambda r: r["number"])
+    cur = rows[-1]
+    page = cur["wiki_page"]
+    return {
+        "current": {**cur, "wiki_url": wiki_url(page) if page else None},
+        "items": rows[-6:],  # current + recent seasons
+        "rewards_note": "Reward lists are not machine-readable on the wiki; link out to the season page.",
+    }
+
+
+def validate(doc):
+    c = doc["current"]
+    assert c["name"] and c["starts"], c
+    assert len(doc["items"]) >= 3
+    assert [r["number"] for r in doc["items"]] == sorted(r["number"] for r in doc["items"])
+
+
+if __name__ == "__main__":
+    if recent("scoreboard", 11):
+        print("scoreboard: fresh, skipping")
+    else:
+        run("scoreboard", "https://fallout.fandom.com/wiki/Fallout_76_seasons", build, validate)

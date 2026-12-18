@@ -1,4 +1,19 @@
 ---
-import SectionPage from '../components/SectionPage.astro';
+import Base from '../layouts/Base.astro';
+import { sectionBySlug } from '../lib/sections';
+const s = sectionBySlug('daily-ops');
 ---
-<SectionPage slug="daily-ops" />
+<Base title={s.title} description={s.blurb}>
+  <h1>{s.title}</h1>
+  <p class="lede">{s.blurb}</p>
+  <div class="card">
+    <h2>What they are</h2>
+    <p>Daily Ops are instanced, repeatable dungeon missions for up to four players. The mission type, locations, enemies and enemy mutations are randomized and rotate every day at 1:00 p.m. Eastern. Rewards depend on your completion time, and some rewards are limited to once per day.</p>
+    <p>There are two mission types: <strong>Uplink</strong> (activate a signal repeater, calibrate uplinks, then take down an enemy leader) and <strong>Decryption</strong>.</p>
+  </div>
+  <p class="note">Why no live rotation? Nothing public lists today's Daily Ops, and no Expeditions tracker exists, so this page stays a guide instead of a data feed. Details on the <a href="https://fallout.fandom.com/wiki/Daily_Ops">Fallout Wiki</a> (CC BY-SA 3.0).</p>
+</Base>
+<style>
+  .card h2 { margin-top: 0; }
+  .note { color: var(--muted); font-size: .9rem; }
+</style>

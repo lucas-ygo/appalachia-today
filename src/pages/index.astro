@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import TodayDeal from '../components/TodayDeal.astro';
 import SectionStatus from '../components/SectionStatus.astro';
 import { sections } from '../lib/sections';
 import { loadData } from '../lib/data';
@@ -18,7 +19,8 @@ const latestPatch = newsItems.find((n) => /patch notes/i.test(n.title));
 const latest = newsItems.filter((n) => n !== latestPatch).slice(0, 4);
 const fmtDate = (iso: string) =>
   new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-const placeholders = sections.filter((s) => s.slug && s.data && !['news', 'nuke-codes'].includes(s.slug));
+const season = loadData<{ number: number }>('scoreboard')?.current as { number: number; name: string; ends: string | null; ends_text: string } | undefined;
+const more = sections.filter((s) => ['events', 'daily-ops', 'scoreboard', 'atomic-shop'].includes(s.slug));
 ---
 <Base>
   <h1>What's live in Appalachia</h1>
@@ -61,13 +63,26 @@ const placeholders = sections.filter((s) => s.slug && s.data && !['news', 'nuke-
     </section>
   </div>
 
-  <h2 class="sub">Coming soon</h2>
+  <div class="dash">
+    <section class="card">
+      <h2><a href={href('scoreboard')}>Current season</a></h2>
+      <SectionStatus data="scoreboard" maxAgeHours={sec('scoreboard').maxAgeHours} />
+      {season ? <p>Season {season.number}: <strong>{season.name}</strong>. Ends {season.ends ?? season.ends_text ?? 'TBA'}.</p> : <p>No season data yet.</p>}
+    </section>
+    <section class="card">
+      <h2><a href={href('atomic-shop')}>Atomic Shop today</a></h2>
+      <SectionStatus data="atomic-shop" maxAgeHours={sec('atomic-shop').maxAgeHours} />
+      <TodayDeal />
+      <p class="more"><a href={href('atomic-shop')}>This month's offers →</a></p>
+    </section>
+  </div>
+
+  <h2 class="sub">More</h2>
   <div class="grid">
-    {placeholders.map((s) => (
-      <a class="card soon" href={href(s.slug)}>
+    {more.map((s) => (
+      <a class="card" href={href(s.slug)}>
         <h3>{s.short}</h3>
         <p>{s.blurb}</p>
-        <p class="tag">Coming soon</p>
       </a>
     ))}
     <a class="card" href={href('guides')}>

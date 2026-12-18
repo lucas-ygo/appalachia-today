@@ -14,11 +14,11 @@ export interface Section {
 
 export const sections: Section[] = [
   { slug: '', title: "What's live now", short: 'Home', blurb: 'Everything happening in Appalachia today.' },
-  { slug: 'events', title: 'Events & reward pools', short: 'Events', blurb: 'Public events, schedules and what they drop.', data: 'events', maxAgeHours: 12 },
-  { slug: 'scoreboard', title: 'Season Scoreboard', short: 'Scoreboard', blurb: 'Current season, rank rewards and time left.', data: 'scoreboard', maxAgeHours: 24 },
-  { slug: 'daily-ops', title: 'Daily Ops & Expeditions', short: 'Daily Ops', blurb: "Today's Daily Ops mutations and Expedition rotation.", data: 'daily-ops', maxAgeHours: 12 },
+  { slug: 'events', title: 'Events & reward pools', short: 'Events', blurb: 'Public events, where to find them, and live event announcements.', data: 'events', maxAgeHours: 48 },
+  { slug: 'scoreboard', title: 'Season Scoreboard', short: 'Scoreboard', blurb: 'The current season and recent seasons.', data: 'scoreboard', maxAgeHours: 48 },
+  { slug: 'daily-ops', title: 'Daily Ops & Expeditions', short: 'Daily Ops', blurb: 'How Daily Ops work and what to expect. No live rotation is published anywhere, so this is a guide.' },
   { slug: 'nuke-codes', title: 'Nuke codes', short: 'Nuke codes', blurb: "This week's silo codes for Alpha, Bravo and Charlie.", data: 'nuke-codes', maxAgeHours: 8 },
-  { slug: 'atomic-shop', title: 'Atomic Shop', short: 'Atomic Shop', blurb: 'Weekly and daily Atomic Shop rotation.', data: 'atomic-shop', maxAgeHours: 12 },
+  { slug: 'atomic-shop', title: 'Atomic Shop', short: 'Atomic Shop', blurb: 'Featured bundles and the daily 50% off deal for the month.', data: 'atomic-shop', maxAgeHours: 48 },
   { slug: 'news', title: 'Patch notes & news', short: 'News', blurb: 'Official patch notes and announcements.', data: 'news', maxAgeHours: 12 },
   { slug: 'guides', title: 'Guides & builds', short: 'Guides', blurb: 'Evergreen guides and build ideas.' },
 ];

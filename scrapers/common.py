@@ -1,5 +1,5 @@
 """Shared helpers: fetch, validate, write-with-fallback. Stdlib only."""
-import json, sys, time, urllib.request
+import json, re, sys, time, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -26,6 +26,55 @@ def http(url, data=None, headers=None, tries=3):
             last = e
             time.sleep(2 * (i + 1))
     raise last
+
+
+def http_text(url, tries=3):
+    last = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return r.read().decode("utf-8", "replace")
+        except Exception as e:
+            last = e
+            time.sleep(2 * (i + 1))
+    raise last
+
+
+def wikitext(page, section=None):
+    """Raw wikitext of a Fallout wiki page (or one section index). CC BY-SA content: credit it, copy facts only."""
+    from urllib.parse import quote
+    url = f"https://fallout.fandom.com/api.php?action=parse&page={quote(page)}&prop=wikitext&format=json&redirects=1"
+    if section is not None:
+        url += f"&section={section}"
+    return http(url)["parse"]["wikitext"]["*"]
+
+
+def wiki_url(page):
+    from urllib.parse import quote
+    return "https://fallout.fandom.com/wiki/" + quote(page.strip().replace(" ", "_"), safe="_(),:'")
+
+
+def unlink(t):
+    """[[a|b]] -> b, [[a]] -> a; drop templates, refs, html and bold/italic marks."""
+    t = re.sub(r"<ref[^>]*?/>|<ref.*?</ref>|<!--.*?-->", "", t, flags=re.S)
+    t = re.sub(r"\{\{[^{}]*\}\}", "", t)
+    t = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", t)
+    t = re.sub(r"<br\s*/?>", "; ", t)
+    t = re.sub(r"<[^>]+>", "", t).replace("'''", "").replace("''", "")
+    return re.sub(r"\s+", " ", t).strip(" ;")
+
+
+def recent(name, hours):
+    """True if data/<name>.json is fresh and not stale, so slow-changing sources can skip cron runs."""
+    old = load(name)
+    if not old or old.get("stale"):
+        return False
+    try:
+        t = datetime.strptime(old["updated_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        return (datetime.now(timezone.utc) - t).total_seconds() < hours * 3600
+    except Exception:
+        return False
 
 
 def load(name):

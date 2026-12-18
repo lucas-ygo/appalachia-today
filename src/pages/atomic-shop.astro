@@ -1,4 +1,42 @@
 ---
 import SectionPage from '../components/SectionPage.astro';
+import TodayDeal from '../components/TodayDeal.astro';
+import { loadData } from '../lib/data';
+
+interface Row { item: string; price: string; date?: string | null; date_text?: string }
+interface Week { week: string; note?: string; featured: Row[]; daily: Row[] }
+const file = loadData<Week>('atomic-shop');
+const weeks = file?.items ?? [];
+const perks = (file?.perks as { title: string; text: string }[] | undefined) ?? [];
 ---
-<SectionPage slug="atomic-shop" />
+<SectionPage slug="atomic-shop">
+  <div class="card"><h2>Today's deal</h2><TodayDeal /><p class="note">Daily deals run from 12:00 p.m. ET to 12:00 p.m. ET the next day and may change.</p></div>
+  {perks.length > 0 && (
+    <div class="grid">
+      {perks.map((p) => <div class="card"><h3>{p.title}</h3><p>{p.text}</p></div>)}
+    </div>
+  )}
+  {weeks.map((w) => (
+    <section>
+      <h2>{w.week}</h2>
+      {w.note && <p class="note">{w.note}</p>}
+      <div class="cols">
+        <table><caption>Featured offers</caption><thead><tr><th>Item</th><th>Atoms</th></tr></thead>
+          <tbody>{w.featured.map((r) => <tr><td>{r.item}</td><td>{r.price}</td></tr>)}</tbody></table>
+        <table><caption>Daily deals</caption><thead><tr><th>Item</th><th>Atoms</th><th>Date</th></tr></thead>
+          <tbody>{w.daily.map((r) => <tr><td>{r.item}</td><td>{r.price}</td><td>{r.date_text}</td></tr>)}</tbody></table>
+      </div>
+    </section>
+  ))}
+  <p class="note">Source: <a href={file?.article_url as string}>{file?.article_title as string}</a> on fallout.bethesda.net. Unofficial; prices and offers belong to Bethesda.</p>
+</SectionPage>
+<style>
+  section { margin-top: 1.5rem; }
+  .cols { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+  @media (min-width: 800px) { .cols { grid-template-columns: 1fr 1fr; } }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  caption { text-align: left; font-weight: 700; padding: .4rem 0; }
+  th, td { text-align: left; padding: .35rem .5rem; border-top: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; }
+  .note { color: var(--muted); font-size: .9rem; }
+</style>

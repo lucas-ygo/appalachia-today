@@ -1,0 +1,30 @@
+---
+// Picks today's Atomic Shop daily deal in the browser (deals run noon ET to noon ET),
+// because the static page may be served long after it was built.
+import { loadData } from '../lib/data';
+interface Deal { item: string; price: string; date: string | null }
+interface Week { daily: Deal[] }
+const file = loadData<Week>('atomic-shop');
+const deals = (file?.items ?? []).flatMap((w) => w.daily).filter((d) => d.date);
+---
+<p class="deal" data-deals={JSON.stringify(deals)} hidden>
+  <strong class="name"></strong> <span class="price"></span>
+</p>
+<script>
+  for (const el of document.querySelectorAll<HTMLElement>('.deal[data-deals]')) {
+    const deals = JSON.parse(el.dataset.deals || '[]') as { item: string; price: string; date: string }[];
+    // Shop day rolls over at 12:00 ET: shift now back 12h, then read the New York calendar date.
+    const shifted = new Date(Date.now() - 12 * 3600 * 1000);
+    const day = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: 'long', day: 'numeric' }).format(shifted);
+    const hit = deals.find((d) => d.date === day);
+    if (hit) {
+      el.querySelector('.name')!.textContent = hit.item;
+      el.querySelector('.price')!.textContent = hit.price;
+      el.hidden = false;
+    }
+  }
+</script>
+<style>
+  .deal { margin: .25rem 0 0; }
+  .price { color: var(--accent); }
+</style>

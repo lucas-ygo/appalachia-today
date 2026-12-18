@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T17:05:06Z",
+  "updated_at": "2026-12-18T17:30:24Z",
   "stale": false,
   "source": "https://fallout.bethesda.net/en/news",
   "items": [
@@ -32,115 +32,38 @@
       "kind": "News"
     },
     {
-      "title": "Fallout 76: Letter From the Directors – 2026 Recap",
-      "url": "https://fallout.bethesda.net/en-US/news/fallout-76-letter-from-the-directors-2026-recap",
-      "published": "2026-12-18T16:00:00.000Z",
-      "summary": "Creative Director Jon Rush and Production Director Bill LaCoste reflect on the past year of updates and share what’s to come in 2027!",
+      "title": "Inside the Vault – World Pets and Hideouts Public Test Server",
+      "url": "https://fallout.bethesda.net/en-US/news/inside-the-vault-world-pets-and-hideouts-public-test-server",
+      "published": "2026-11-13T19:00:00.000Z",
+      "summary": "Join the Public Test Server to get an early look at Hideouts and new updates to the World Pets feature!",
       "kind": "News"
     },
     {
-      "title": "Inside the Vault – Hideouts Public Test Server",
-      "url": "https://fallout.bethesda.net/en-US/news/inside-the-vault-hideouts-public-test-server",
-      "published": "2026-12-17T17:00:00.000Z",
-      "summary": "Join the Public Test Server to play and provide feedback on the upcoming Hideouts feature, including The Drifter!",
+      "title": "Inside the Vault – World Pets Console Public Test Server AVAILABLE NOW",
+      "url": "https://fallout.bethesda.net/en-US/news/inside-the-vault-world-pets-console-public-test-server-available-now",
+      "published": "2026-10-29T14:31:02.568Z",
+      "summary": "Get hands on time with the upcoming World Pets and Hideouts features today! The console Public Test Server is available now.",
       "kind": "News"
     },
     {
-      "title": "A Wasteland Full of Cats is Out Now!",
-      "url": "https://bethesda.net/en-US/news/a-wasteland-full-of-cats-is-out-now",
-      "published": "2026-12-09T16:00:00.000Z",
-      "summary": "A Wasteland Full of Cats, created by Devcats in collaboration with Bethesda, is out now on Steam! Explore a Fallout-inspired world, rescue Fofiño's missing friends, and help real cats find homes along the way.",
+      "title": "Fallout 76 Update Notes – October 20, 2026",
+      "url": "https://fallout.bethesda.net/en-US/news/fallout-76-update-notes-october-20",
+      "published": "2026-10-20T14:00:00.000Z",
+      "summary": "Our latest update for Fallout 76 brings improvements to Appalachia.",
+      "kind": "Patch notes"
+    },
+    {
+      "title": "Inside the Vault – Return to Skyline Valley and World Pets Testing Server",
+      "url": "https://fallout.bethesda.net/en-US/news/fallout-76-inside-the-vault-pets-pts-return",
+      "published": "2026-09-28T18:00:00.000Z",
+      "summary": "Join the Public Testing Server on PC to test the latest changes to the World Pets feature as well as experience Bounty Hunting in Skyline Valley!",
       "kind": "News"
     },
     {
-      "title": "Atomic Shop Monthly Update: December 2026",
-      "url": "https://fallout.bethesda.net/en-US/news/atomic-shop-monthly-update-december-2026",
-      "published": "2026-12-01T17:00:00.000Z",
-      "summary": "Read on to catch a preview of the latest and greatest items and offers that are currently available in the Atomic Shop this month!",
-      "kind": "News"
-    },
-    {
-      "title": "Fallout 76: Letter From the Directors – 2026 Recap",
-      "url": "https://fallout.bethesda.net/en-US/news/fallout-76-letter-from-the-directors-2026-recap",
-      "published": "2026-12-18T16:00:00.000Z",
-      "summary": "Creative Director Jon Rush and Production Director Bill LaCoste reflect on the past year of updates and share what’s to come in 2027!",
-      "kind": "News"
-    },
-    {
-      "title": "Inside the Vault – Hideouts Public Test Server",
-      "url": "https://fallout.bethesda.net/en-US/news/inside-the-vault-hideouts-public-test-server",
-      "published": "2026-12-17T17:00:00.000Z",
-      "summary": "Join the Public Test Server to play and provide feedback on the upcoming Hideouts feature, including The Drifter!",
-      "kind": "News"
-    },
-    {
-      "title": "A Wasteland Full of Cats is Out Now!",
-      "url": "https://bethesda.net/en-US/news/a-wasteland-full-of-cats-is-out-now",
-      "published": "2026-12-09T16:00:00.000Z",
-      "summary": "A Wasteland Full of Cats, created by Devcats in collaboration with Bethesda, is out now on Steam! Explore a Fallout-inspired world, rescue Fofiño's missing friends, and help real cats find homes along the way.",
-      "kind": "News"
-    },
-    {
-      "title": "Atomic Shop Monthly Update: December 2026",
-      "url": "https://fallout.bethesda.net/en-US/news/atomic-shop-monthly-update-december-2026",
-      "published": "2026-12-01T17:00:00.000Z",
-      "summary": "Read on to catch a preview of the latest and greatest items and offers that are currently available in the Atomic Shop this month!",
-      "kind": "News"
-    },
-    {
-      "title": "Fallout 76: Letter From the Directors – 2026 Recap",
-      "url": "https://fallout.bethesda.net/en-US/news/fallout-76-letter-from-the-directors-2026-recap",
-      "published": "2026-12-18T16:00:00.000Z",
-      "summary": "Creative Director Jon Rush and Production Director Bill LaCoste reflect on the past year of updates and share what’s to come in 2027!",
-      "kind": "News"
-    },
-    {
-      "title": "Inside the Vault – Hideouts Public Test Server",
-      "url": "https://fallout.bethesda.net/en-US/news/inside-the-vault-hideouts-public-test-server",
-      "published": "2026-12-17T17:00:00.000Z",
-      "summary": "Join the Public Test Server to play and provide feedback on the upcoming Hideouts feature, including The Drifter!",
-      "kind": "News"
-    },
-    {
-      "title": "A Wasteland Full of Cats is Out Now!",
-      "url": "https://bethesda.net/en-US/news/a-wasteland-full-of-cats-is-out-now",
-      "published": "2026-12-09T16:00:00.000Z",
-      "summary": "A Wasteland Full of Cats, created by Devcats in collaboration with Bethesda, is out now on Steam! Explore a Fallout-inspired world, rescue Fofiño's missing friends, and help real cats find homes along the way.",
-      "kind": "News"
-    },
-    {
-      "title": "Atomic Shop Monthly Update: December 2026",
-      "url": "https://fallout.bethesda.net/en-US/news/atomic-shop-monthly-update-december-2026",
-      "published": "2026-12-01T17:00:00.000Z",
-      "summary": "Read on to catch a preview of the latest and greatest items and offers that are currently available in the Atomic Shop this month!",
-      "kind": "News"
-    },
-    {
-      "title": "Fallout 76: Letter From the Directors – 2026 Recap",
-      "url": "https://fallout.bethesda.net/en-US/news/fallout-76-letter-from-the-directors-2026-recap",
-      "published": "2026-12-18T16:00:00.000Z",
-      "summary": "Creative Director Jon Rush and Production Director Bill LaCoste reflect on the past year of updates and share what’s to come in 2027!",
-      "kind": "News"
-    },
-    {
-      "title": "Inside the Vault – Hideouts Public Test Server",
-      "url": "https://fallout.bethesda.net/en-US/news/inside-the-vault-hideouts-public-test-server",
-      "published": "2026-12-17T17:00:00.000Z",
-      "summary": "Join the Public Test Server to play and provide feedback on the upcoming Hideouts feature, including The Drifter!",
-      "kind": "News"
-    },
-    {
-      "title": "A Wasteland Full of Cats is Out Now!",
-      "url": "https://bethesda.net/en-US/news/a-wasteland-full-of-cats-is-out-now",
-      "published": "2026-12-09T16:00:00.000Z",
-      "summary": "A Wasteland Full of Cats, created by Devcats in collaboration with Bethesda, is out now on Steam! Explore a Fallout-inspired world, rescue Fofiño's missing friends, and help real cats find homes along the way.",
-      "kind": "News"
-    },
-    {
-      "title": "Atomic Shop Monthly Update: December 2026",
-      "url": "https://fallout.bethesda.net/en-US/news/atomic-shop-monthly-update-december-2026",
-      "published": "2026-12-01T17:00:00.000Z",
-      "summary": "Read on to catch a preview of the latest and greatest items and offers that are currently available in the Atomic Shop this month!",
+      "title": "Fallout 76: The Slasher Release Notes",
+      "url": "https://fallout.bethesda.net/en-US/news/fallout-76-the-slasher-release-notes",
+      "published": "2026-09-15T21:01:09.000Z",
+      "summary": "Pint-Sized fanatics sow chaos throughout Appalachia! Do you have what it takes to claw Appalachia back and stop their reign of terror?",
       "kind": "News"
     }
   ]

@@ -23,6 +23,10 @@ jobs:
       # Each scraper fails independently and keeps the last good file (marks it stale).
       - run: python scrapers/news.py
       - run: python scrapers/nuke_codes.py
+      - run: python scrapers/atomic_shop.py
+      # Wiki scrapers skip themselves unless their file is older than ~12h (season) / ~24h (events).
+      - run: python scrapers/season.py
+      - run: python scrapers/events.py
       - name: Commit if changed
         run: |
           git config user.name "appalachia-today-bot"
