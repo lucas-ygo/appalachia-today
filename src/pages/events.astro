@@ -35,4 +35,12 @@ const fmtDate = (iso: string) => new Date(iso).toLocaleDateString('en-US', { mon
   th, td { text-align: left; padding: .4rem .5rem; border-top: 1px solid var(--line); vertical-align: top; }
   th { color: var(--muted); font-weight: 600; }
   .note { color: var(--muted); font-size: .9rem; }
+  @media (max-width: 600px) {
+    thead { display: none; }
+    table, tbody, tr, td { display: block; width: 100%; }
+    tr { padding: .6rem 0; border-top: 1px solid var(--line); }
+    td { border: 0; padding: .1rem 0; }
+    td a { display: inline-block; padding: .35rem 0; }
+    td:last-child { color: var(--muted); font-size: .85rem; }
+  }
 </style>

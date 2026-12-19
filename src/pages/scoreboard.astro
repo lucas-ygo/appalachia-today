@@ -19,7 +19,7 @@ const fmt = (iso: string | null) => iso ? new Date(iso + 'T00:00:00Z').toLocaleD
     </div>
   )}
   <h2 class="sub">Recent seasons</h2>
-  <table>
+  <table class="seasons">
     <thead><tr><th>#</th><th>Season</th><th>Update</th><th>Dates</th></tr></thead>
     <tbody>{items.map((s) => <tr><td>{s.number}</td><td>{s.name}</td><td>{s.update}</td><td>{fmt(s.starts)} to {s.ends ? fmt(s.ends) : s.ends_text || 'TBA'}</td></tr>)}</tbody>
   </table>
@@ -35,6 +35,16 @@ const fmt = (iso: string | null) => iso ? new Date(iso + 'T00:00:00Z').toLocaleD
   }
 </script>
 <style>
+  @media (max-width: 600px) {
+    .seasons thead { display: none; }
+    .seasons, .seasons tbody { display: block; }
+    .seasons tr { display: grid; grid-template-columns: 2.5rem 1fr; padding: .6rem 0; border-top: 1px solid var(--line); }
+    .seasons td { border: 0; padding: .1rem 0; min-width: 0; }
+    .seasons td:nth-child(1) { grid-row: 1 / 4; color: var(--accent); font-weight: 700; }
+    .seasons td:nth-child(2) { font-weight: 600; }
+    .seasons td:nth-child(3), .seasons td:nth-child(4) { color: var(--muted); font-size: .85rem; }
+  }
+
   .tag { margin: 0 0 .25rem; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; }
   .sub { margin-top: 1.5rem; }
   table { width: 100%; border-collapse: collapse; font-size: .95rem; }

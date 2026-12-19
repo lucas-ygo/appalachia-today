@@ -67,7 +67,10 @@ table { width: 100%; border-collapse: collapse; }
   .grid { grid-template-columns: 1fr; gap: .75rem; }
   table { font-size: .9rem; }
   th, td { padding: .5rem .4rem; vertical-align: top; }
-  td:last-child, th:last-child { white-space: nowrap; }
+  td { overflow-wrap: break-word; word-break: normal; }
+  .cols td:last-child:not(.num) { font-size: .8rem; }
+  td:first-child { min-width: 9ch; }
+  td.num, th.num { white-space: nowrap; text-align: right; }
   summary { padding: .5rem 0; }
   .site-footer { font-size: .8rem; }
 }
