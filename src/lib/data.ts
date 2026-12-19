@@ -4,6 +4,7 @@
 
 export interface DataFile<T = unknown> {
   updated_at: string;
+  checked_at?: string; // last successful scrape, even if content was unchanged
   stale?: boolean;
   source?: string;
   error?: string;

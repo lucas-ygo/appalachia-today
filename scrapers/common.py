@@ -71,7 +71,7 @@ def recent(name, hours):
     if not old or old.get("stale"):
         return False
     try:
-        t = datetime.strptime(old["updated_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        t = datetime.strptime(old.get("checked_at") or old["updated_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
         return (datetime.now(timezone.utc) - t).total_seconds() < hours * 3600
     except Exception:
         return False
@@ -97,6 +97,7 @@ def run(name, source, build, validate):
         # Keep the old timestamp when content is unchanged, so cron commits only on real change.
         if old and {k: v for k, v in old.items() if k != "updated_at"} == {k: v for k, v in doc.items() if k != "updated_at"}:
             doc["updated_at"] = old["updated_at"]
+        doc["checked_at"] = now()  # last successful check, even if content is unchanged
         save(name, doc)
         print(f"{name}: ok ({len(doc['items'])} items)")
     except Exception as e:

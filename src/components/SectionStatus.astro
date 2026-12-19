@@ -15,7 +15,7 @@ const file = data ? loadData(data) : undefined;
 {data && (
   file ? (
     <p class="status" data-max-age-hours={maxAgeHours} data-stale={file.stale ? 'true' : undefined}>
-      <span>Last updated <time datetime={file.updated_at}>{new Date(file.updated_at).toUTCString()}</time></span>
+      <span>Last checked <time datetime={file.checked_at ?? file.updated_at}>{new Date(file.checked_at ?? file.updated_at).toUTCString()}</time></span>
       <span class="flag" hidden>May be out of date</span>
     </p>
   ) : (
