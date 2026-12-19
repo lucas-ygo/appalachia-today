@@ -91,3 +91,11 @@ table { width: 100%; border-collapse: collapse; }
   .more-sheet li + li { border-top: 1px solid rgba(44,58,44,.6); }
   .more-sheet a[aria-current="page"] { color: var(--accent); font-weight: 700; }
 }
+
+.statusbar { background: #0d140d; border-bottom: 1px solid var(--border, #2a3a2a); font-size: .85rem; }
+.statusbar-row { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; padding: .4rem 0; }
+.statusbar a { color: inherit; text-decoration: none; font-variant-numeric: tabular-nums; }
+.statusbar a:hover { text-decoration: underline; }
+.table-wrap { overflow-x: auto; }
+.table-wrap table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.table-wrap th, .table-wrap td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid var(--border, #2a3a2a); }

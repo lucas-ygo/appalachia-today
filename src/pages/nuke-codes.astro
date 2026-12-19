@@ -7,6 +7,8 @@ const file = loadData<NukeCode>('nuke-codes');
 const changedAt = file?.codes_changed_at as string | undefined;
 const validUntil = file?.valid_until as string | undefined;
 const items = file?.items ?? [];
+const history = (file?.history as { first_seen: string; last_seen: string; codes: Record<string, string> }[] | undefined) ?? [];
+const day = (iso: string) => new Date(iso).toISOString().slice(0, 10);
 ---
 <SectionPage slug="nuke-codes">
   <div class="grid">
@@ -20,6 +22,18 @@ const items = file?.items ?? [];
   </div>
   {changedAt && <p class="lede">These codes were first seen <time datetime={changedAt} data-ago>{new Date(changedAt).toUTCString()}</time>. Codes reset weekly; if a code fails, check back after the next update.</p>}
   {validUntil && <p class="lede">Codes reset <time datetime={validUntil}>{new Date(validUntil).toUTCString()}</time>.</p>}
+  {history.length > 0 && (
+    <section aria-labelledby="prev">
+      <h2 id="prev">Previous codes</h2>
+      <p class="lede">Past code sets we have seen (history starts from when this site began tracking).</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Seen</th><th>Alpha</th><th>Bravo</th><th>Charlie</th></tr></thead>
+        <tbody>{history.map((h) => (
+          <tr><td>{day(h.first_seen)} to {day(h.last_seen)}</td><td>{h.codes.Alpha}</td><td>{h.codes.Bravo}</td><td>{h.codes.Charlie}</td></tr>
+        ))}</tbody>
+      </table></div>
+    </section>
+  )}
 </SectionPage>
 <script>
   document.querySelectorAll<HTMLButtonElement>('button.copy').forEach((b) => {

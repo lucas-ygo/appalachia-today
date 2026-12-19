@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { sections } from '../lib/sections';
+import { loadData } from '../lib/data';
 
 interface Props { title?: string; description?: string }
 const { title, description = 'Unofficial Fallout 76 fan hub: events, nuke codes, Atomic Shop, Scoreboard, news and guides.' } = Astro.props;
@@ -21,6 +22,8 @@ const icons: Record<string, string> = {
   guides: svg('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>'),
   more: svg('<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'),
 };
+const nuke = loadData<{ silo: string; code: string }>('nuke-codes');
+const season = (loadData('scoreboard') as any)?.current as { number: number; name: string; starts: string; ends: string | null } | undefined;
 const pageTitle = title ? `${title} · Appalachia Today` : 'Appalachia Today';
 ---
 <!doctype html>
@@ -54,6 +57,14 @@ const pageTitle = title ? `${title} · Appalachia Today` : 'Appalachia Today';
       </div>
     </header>
 
+    {(nuke?.items?.length || season) && (
+      <div class="statusbar" role="region" aria-label="Live status">
+        <div class="wrap statusbar-row">
+          {nuke?.items?.length ? <a href={href('nuke-codes')}>Nuke codes: {nuke.items.map((c) => `${c.silo[0]} ${c.code}`).join(' · ')}</a> : null}
+          {season && <a href={href('scoreboard')} data-season-start={season.starts} data-season-end={season.ends ?? ''}>Season {season.number}</a>}
+        </div>
+      </div>
+    )}
     <main id="main" class="wrap">
       <slot />
     </main>
@@ -107,6 +118,16 @@ const pageTitle = title ? `${title} · Appalachia Today` : 'Appalachia Today';
       more?.addEventListener('click', () => setMore(more.getAttribute('aria-expanded') !== 'true'));
       document.addEventListener('click', (e) => { if (!(e.target as Element).closest('.more-btn, .more-sheet')) setMore(false); });
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMore(false); });
+    </script>
+    <script>
+      const sb = document.querySelector<HTMLElement>('[data-season-start]');
+      if (sb) {
+        const end = sb.dataset.seasonEnd, start = sb.dataset.seasonStart!;
+        const t = sb.textContent;
+        const days = (a: string) => Math.ceil((new Date(a).getTime() - Date.now()) / 864e5);
+        if (end) sb.textContent = `${t}: ${Math.max(days(end), 0)} days left`;
+        else sb.textContent = `${t}: day ${Math.max(1, -days(start) + 1)} (end date not announced)`;
+      }
     </script>
     <script>
       const btn = document.querySelector<HTMLButtonElement>('.menu-btn');

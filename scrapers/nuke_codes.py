@@ -12,7 +12,13 @@ def build():
     items = [{"silo": s.title(), "code": codes[s]} for s in SILOS]
     old = load("nuke-codes")
     same = old and [i["code"] for i in old.get("items", [])] == [i["code"] for i in items]
-    return {"items": items, "codes_changed_at": old["codes_changed_at"] if same and old.get("codes_changed_at") else now()}
+    changed = old["codes_changed_at"] if same and old.get("codes_changed_at") else now()
+    # Keep our own archive of past code sets (we only know when we first saw each set).
+    history = list((old or {}).get("history", []))
+    if old and not same and old.get("items"):
+        history.insert(0, {"first_seen": old.get("codes_changed_at") or old["updated_at"], "last_seen": old.get("checked_at") or old["updated_at"],
+                           "codes": {i["silo"]: i["code"] for i in old["items"]}})
+    return {"items": items, "codes_changed_at": changed, "history": history[:52]}
 
 
 def validate(doc):
