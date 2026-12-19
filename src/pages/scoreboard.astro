@@ -4,8 +4,8 @@ import { loadData } from '../lib/data';
 
 interface Season { number: number; name: string; update: string; starts: string; ends: string | null; ends_text: string; wiki_page?: string }
 const file = loadData<Season>('scoreboard');
-const cur = file?.current as (Season & { wiki_url?: string }) | undefined;
-const leg = file?.legacy as (Season & { wiki_url?: string; alongside?: string }) | null | undefined;
+const cur = file?.current as (Season & { wiki_url?: string; image?: string | null }) | undefined;
+const leg = file?.legacy as (Season & { wiki_url?: string; image?: string | null; alongside?: string }) | null | undefined;
 const items = [...(file?.items ?? [])].reverse();
 const fmt = (iso: string | null) => iso ? new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : '';
 ---
@@ -14,6 +14,7 @@ const fmt = (iso: string | null) => iso ? new Date(iso + 'T00:00:00Z').toLocaleD
   {cur && (
     <div class="card cur board" data-start={cur.starts} data-end={cur.ends ?? ''}>
       <p class="tag">Current season {cur.number}</p>
+      {cur.image && <img class="art" src={cur.image} alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" />}
       <h2>{cur.name}</h2>
       <p>Began {fmt(cur.starts)} with the {cur.update} update. Ends {cur.ends ? fmt(cur.ends) : `${cur.ends_text || 'TBA'} (date not announced yet)`}.</p>
       <p class="left" hidden></p>
@@ -23,6 +24,7 @@ const fmt = (iso: string | null) => iso ? new Date(iso + 'T00:00:00Z').toLocaleD
   {leg && (
     <div class="card board" data-start={leg.starts} data-end={leg.ends ?? ''}>
       <p class="tag">Retro (legacy) season{leg.number ? ` ${leg.number}` : ''}</p>
+      {leg.image && <img class="art" src={leg.image} alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" />}
       <h2>{leg.name}</h2>
       <p>A rerun of an older season, running alongside {leg.alongside ? `season “${leg.alongside}”` : 'the current season'}. Began {fmt(leg.starts)}. Ends {leg.ends ? fmt(leg.ends) : `${leg.ends_text || 'TBA'} (date not announced yet)`}.</p>
       <p class="left" hidden></p>
@@ -35,7 +37,7 @@ const fmt = (iso: string | null) => iso ? new Date(iso + 'T00:00:00Z').toLocaleD
     <thead><tr><th>#</th><th>Season</th><th>Update</th><th>Dates</th></tr></thead>
     <tbody>{items.map((s) => <tr><td>{s.number}</td><td>{s.name}</td><td>{s.update}</td><td>{fmt(s.starts)} to {s.ends ? fmt(s.ends) : s.ends_text || 'TBA'}</td></tr>)}</tbody>
   </table>
-  <p class="note">Season and retro (legacy) season data from the <a href="https://fallout.fandom.com/wiki/Fallout_76_seasons">Fallout Wiki</a> (CC BY-SA 3.0). Per-level rewards and live rank are not available from any public feed; see the wiki season page.</p>
+  <p class="note">Season and retro (legacy) season data and images from the <a href="https://fallout.fandom.com/wiki/Fallout_76_seasons">Fallout Wiki</a> (CC BY-SA 3.0). Per-level rewards and live rank are not available from any public feed; see the wiki season page.</p>
 </SectionPage>
 <script>
   document.querySelectorAll<HTMLElement>('.board').forEach((el) => {
@@ -59,6 +61,7 @@ const fmt = (iso: string | null) => iso ? new Date(iso + 'T00:00:00Z').toLocaleD
   }
 
   .boards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .art { width: 100%; height: auto; border-radius: 6px; margin-bottom: .5rem; }
   .tag { margin: 0 0 .25rem; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; }
   .sub { margin-top: 1.5rem; }
   table { width: 100%; border-collapse: collapse; font-size: .95rem; }

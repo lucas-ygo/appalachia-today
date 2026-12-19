@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T15:59:22Z",
+  "updated_at": "2026-12-19T16:03:20Z",
   "stale": false,
   "source": "https://fallout.fandom.com/wiki/Fallout_76_seasons",
   "legacy": {
@@ -10,7 +10,8 @@
     "starts": "2026-12-01",
     "ends": null,
     "ends_text": "March 2027",
-    "wiki_url": "https://fallout.fandom.com/wiki/The_City_of_Steel"
+    "wiki_url": "https://fallout.fandom.com/wiki/The_City_of_Steel",
+    "image": "https://static.wikia.nocookie.net/fallout/images/b/b3/76_LargeHero_Season10_CityofSteel_KeyArt_1920X870.jpg/revision/latest/scale-to-width-down/480?cb=20220901205329"
   },
   "legacy_history": [
     {
@@ -31,7 +32,8 @@
     "starts": "2026-12-01",
     "ends": null,
     "ends_text": "March 2027",
-    "wiki_url": "https://fallout.fandom.com/wiki/You're_SPECIAL_(season)"
+    "wiki_url": "https://fallout.fandom.com/wiki/You're_SPECIAL_(season)",
+    "image": "https://static.wikia.nocookie.net/fallout/images/c/c0/FO76_Season27_KeyArt.jpg/revision/latest/scale-to-width-down/480?cb=20261201151334"
   },
   "items": [
     {
@@ -90,5 +92,5 @@
     }
   ],
   "rewards_note": "Reward lists are not machine-readable on the wiki; link out to the season page.",
-  "checked_at": "2026-12-19T15:59:23Z"
+  "checked_at": "2026-12-19T16:03:21Z"
 }

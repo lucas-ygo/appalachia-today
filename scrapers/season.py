@@ -1,7 +1,7 @@
 """Current season -> data/scoreboard.json. Source: Fallout wiki (CC BY-SA), see docs/SOURCES.md."""
 import re
 from datetime import datetime
-from common import wikitext, wiki_url, unlink, run, recent
+from common import http, wikitext, wiki_url, unlink, run, recent
 
 MONTHS = {m: i for i, m in enumerate(["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], 1)}
 
@@ -38,6 +38,17 @@ def legacy_rows():
     return rows
 
 
+def page_image(page):
+    """Thumbnail URL of a wiki page (hotlinked, credited to the Fallout Wiki)."""
+    from urllib.parse import quote
+    if not page:
+        return None
+    d = http("https://fallout.fandom.com/api.php?action=query&prop=pageimages&piprop=thumbnail&pithumbsize=480&format=json&redirects=1&titles=" + quote(page))
+    for pg in d.get("query", {}).get("pages", {}).values():
+        return (pg.get("thumbnail") or {}).get("source")
+    return None
+
+
 def build():
     text = wikitext("Fallout 76 seasons", 5)
     rows = []
@@ -64,10 +75,12 @@ def build():
     leg = legacy[-1] if legacy else None
     if leg and leg["wiki_page"]:
         leg["wiki_url"] = wiki_url(leg["wiki_page"])
+        leg["image"] = page_image(leg["wiki_page"])
+    cur_image = page_image(page)
     return {
         "legacy": leg,
         "legacy_history": legacy[:-1],
-        "current": {**cur, "wiki_url": wiki_url(page) if page else None},
+        "current": {**cur, "wiki_url": wiki_url(page) if page else None, "image": cur_image},
         "items": rows[-6:],  # current + recent seasons
         "rewards_note": "Reward lists are not machine-readable on the wiki; link out to the season page.",
     }
