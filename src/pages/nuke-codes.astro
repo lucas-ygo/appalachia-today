@@ -4,6 +4,7 @@ import { loadData } from '../lib/data';
 
 interface NukeCode { silo: string; code: string }
 const file = loadData<NukeCode>('nuke-codes');
+const changedAt = file?.codes_changed_at as string | undefined;
 const validUntil = file?.valid_until as string | undefined;
 const items = file?.items ?? [];
 ---
@@ -13,11 +14,27 @@ const items = file?.items ?? [];
       <div class="card code">
         <h2>{c.silo}</h2>
         <p class="digits">{c.code}</p>
+        <button type="button" class="copy" data-code={c.code}>Copy</button>
       </div>
     ))}
   </div>
+  {changedAt && <p class="lede">These codes were first seen <time datetime={changedAt} data-ago>{new Date(changedAt).toUTCString()}</time>. Codes reset weekly; if a code fails, check back after the next update.</p>}
   {validUntil && <p class="lede">Codes reset <time datetime={validUntil}>{new Date(validUntil).toUTCString()}</time>.</p>}
 </SectionPage>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('button.copy').forEach((b) => {
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.code ?? ''); b.textContent = 'Copied!'; }
+      catch { b.textContent = 'Copy failed'; }
+      setTimeout(() => (b.textContent = 'Copy'), 1500);
+    });
+  });
+  document.querySelectorAll<HTMLTimeElement>('time[data-ago]').forEach((t) => {
+    const h = (Date.now() - new Date(t.dateTime).getTime()) / 36e5;
+    t.textContent = h < 1 ? 'less than an hour ago' : h < 48 ? `${Math.round(h)} hours ago` : `${Math.round(h / 24)} days ago`;
+  });
+</script>
 <style>
+  .copy { min-height: 44px; padding: 0 1rem; border-radius: 8px; border: 1px solid var(--border, #444); background: transparent; color: inherit; cursor: pointer; }
   .digits { font: 700 1.8rem/1.2 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .12em; color: var(--text) !important; }
 </style>
