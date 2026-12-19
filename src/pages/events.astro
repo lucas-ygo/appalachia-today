@@ -1,10 +1,17 @@
 ---
 import SectionPage from '../components/SectionPage.astro';
+import SectionStatus from '../components/SectionStatus.astro';
 import { loadData } from '../lib/data';
 
 interface Ev { name: string; location: string; wiki_url: string }
 interface News { title: string; url: string; published: string }
 const file = loadData<Ev>('events');
+interface Cal { name: string; start: string; end: string; url: string; kind: string; location?: string }
+const cal = loadData<Cal>('calendar');
+const upcoming = (cal?.items ?? []).filter((c) => new Date(c.end).getTime() > Date.now());
+const events = upcoming.filter((c) => c.kind === 'event').slice(0, 12);
+const minerva = upcoming.filter((c) => c.kind === 'minerva').slice(0, 6);
+const fmtET = (iso: string) => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' });
 const news = loadData<News>('news')?.items ?? [];
 const announcements = news.filter((n) => /event|weekend|double|bonus|week|free|season/i.test(n.title) && !/atomic shop/i.test(n.title)).slice(0, 5);
 const fmtDate = (iso: string) => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
@@ -15,6 +22,17 @@ const fmtDate = (iso: string) => new Date(iso).toLocaleDateString('en-US', { mon
       <h2>Announcements</h2>
       <ul class="plain">{announcements.map((n) => <li><a href={n.url}>{n.title}</a> <span class="note">{fmtDate(n.published)}</span></li>)}</ul>
       <p class="note">Live bonus weekends and event schedules are only announced in Bethesda news; there is no structured schedule feed.</p>
+    </section>
+  )}
+  {upcoming.length > 0 && (
+    <section>
+      <h2>Upcoming schedule</h2>
+      <SectionStatus data="calendar" maxAgeHours={24} />
+      <h3>Bonus weekends &amp; seasonal events</h3>
+      <ul class="plain">{events.map((c) => <li><a href={c.url}>{c.name}</a> <span class="note">{fmtET(c.start)} to {fmtET(c.end)}</span></li>)}</ul>
+      <h3>Minerva</h3>
+      <ul class="plain">{minerva.map((c) => <li><a href={c.url}>{c.name}</a> <span class="note">{c.location} · {fmtET(c.start)} to {fmtET(c.end)}</span></li>)}</ul>
+      <p class="note">Dates are US Eastern and are community-curated, so Bethesda can change them. Schedule from <a href="https://nukaknights.com/events-calendar.html">Nuka Knights</a>; see their <a href="https://nukaknights.com/events-calendar.html">event calendar</a> and <a href="https://nukaknights.com/minerva-dates-inventory.html">Minerva schedule</a> for rewards and details.</p>
     </section>
   )}
   <section>
@@ -29,6 +47,7 @@ const fmtDate = (iso: string) => new Date(iso).toLocaleDateString('en-US', { mon
 </SectionPage>
 <style>
   section { margin-top: 1.25rem; }
+  h3 { font-size: 1rem; margin: 1rem 0 .25rem; }
   .plain { list-style: none; margin: 0; padding: 0; }
   .plain li { padding: .4rem 0; border-top: 1px solid var(--line); }
   table { width: 100%; border-collapse: collapse; font-size: .95rem; }
