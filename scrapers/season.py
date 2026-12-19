@@ -16,6 +16,28 @@ def link_target(cell):
     return m[1].strip() if m else None
 
 
+def legacy_rows():
+    """Legacy (retro) seasons: wiki section 7 of 'Fallout 76 seasons'."""
+    text = wikitext("Fallout 76 seasons", 7)
+    rows = []
+    for chunk in text.split("\n|-")[1:]:
+        cells = [re.sub(r"^\s*style=[^|]*\|", "", c).strip() for c in re.split(r"\n\|", chunk)[1:]]
+        if len(cells) < 3:
+            continue
+        m = re.search(r"\((\d+)\)", cells[0])
+        dates = re.split(r"\s+-\s+", cells[2])
+        rows.append({
+            "number": int(m[1]) if m else None,
+            "name": re.sub(r"\s*\(\d+\)$", "", unlink(cells[0])),
+            "wiki_page": link_target(cells[0]),
+            "alongside": re.sub(r"\s*\(\d+\)$", "", unlink(cells[1])),
+            "starts": parse_date(dates[0]),
+            "ends": parse_date(dates[1]) if len(dates) > 1 else None,
+            "ends_text": unlink(dates[1]) if len(dates) > 1 else "",
+        })
+    return rows
+
+
 def build():
     text = wikitext("Fallout 76 seasons", 5)
     rows = []
@@ -38,7 +60,13 @@ def build():
     rows.sort(key=lambda r: r["number"])
     cur = rows[-1]
     page = cur["wiki_page"]
+    legacy = legacy_rows()
+    leg = legacy[-1] if legacy else None
+    if leg and leg["wiki_page"]:
+        leg["wiki_url"] = wiki_url(leg["wiki_page"])
     return {
+        "legacy": leg,
+        "legacy_history": legacy[:-1],
         "current": {**cur, "wiki_url": wiki_url(page) if page else None},
         "items": rows[-6:],  # current + recent seasons
         "rewards_note": "Reward lists are not machine-readable on the wiki; link out to the season page.",
@@ -49,6 +77,7 @@ def validate(doc):
     c = doc["current"]
     assert c["name"] and c["starts"], c
     assert len(doc["items"]) >= 3
+    assert doc["legacy"] is None or (doc["legacy"]["name"] and doc["legacy"]["starts"]), doc["legacy"]
     assert [r["number"] for r in doc["items"]] == sorted(r["number"] for r in doc["items"])
 
 

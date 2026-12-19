@@ -1,7 +1,28 @@
 {
-  "updated_at": "2026-12-18T17:30:05Z",
+  "updated_at": "2026-12-19T15:59:22Z",
   "stale": false,
   "source": "https://fallout.fandom.com/wiki/Fallout_76_seasons",
+  "legacy": {
+    "number": 10,
+    "name": "Red Rocket 'Across America' Presents: The City of Steel",
+    "wiki_page": "The City of Steel",
+    "alongside": "You're S.P.E.C.I.A.L.",
+    "starts": "2026-12-01",
+    "ends": null,
+    "ends_text": "March 2027",
+    "wiki_url": "https://fallout.fandom.com/wiki/The_City_of_Steel"
+  },
+  "legacy_history": [
+    {
+      "number": 4,
+      "name": "Armor Ace and the Power Patrol in Cold Steel",
+      "wiki_page": "Cold Steel (season)",
+      "alongside": "Beware the Blood Moon",
+      "starts": "2026-09-15",
+      "ends": "2026-12-01",
+      "ends_text": "December 1, 2026"
+    }
+  ],
   "current": {
     "number": 27,
     "name": "You're S.P.E.C.I.A.L.",
@@ -69,5 +90,5 @@
     }
   ],
   "rewards_note": "Reward lists are not machine-readable on the wiki; link out to the season page.",
-  "checked_at": "2026-12-19T10:30:01Z"
+  "checked_at": "2026-12-19T15:59:23Z"
 }
