@@ -2,22 +2,28 @@
 import SectionPage from '../components/SectionPage.astro';
 import { loadData } from '../lib/data';
 
-interface NewsItem { title: string; url: string; published?: string; summary?: string; kind?: string }
+interface NewsItem { image?: string | null; title: string; url: string; published?: string; summary?: string; kind?: string }
 const items = loadData<NewsItem>('news')?.items ?? [];
 ---
 <SectionPage slug="news">
   <ul class="news">
     {items.map((n) => (
       <li class="card">
-        <h2><a href={n.url} rel="noopener" target="_blank">{n.title}</a></h2>
+        {n.image && <a class="thumb" href={n.url} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src={n.image} alt="" loading="lazy" width="388" height="235" referrerpolicy="no-referrer" /></a>}
+        <div><h2><a href={n.url} rel="noopener" target="_blank">{n.title}</a></h2>
         {n.published && <p><time datetime={n.published}>{new Date(n.published).toDateString()}</time>{n.kind && ` · ${n.kind}`}</p>}
-        {n.summary && <p>{n.summary}</p>}
+        {n.summary && <p>{n.summary}</p>}</div>
       </li>
     ))}
   </ul>
+  <p class="note">Thumbnails are the article images supplied by the Bethesda news feed, shown small and linking to the original. All art belongs to Bethesda Softworks.</p>
 </SectionPage>
 <style>
   .news { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+  .news li { display: grid; gap: .75rem; }
+  @media (min-width: 640px) { .news li:has(.thumb) { grid-template-columns: 220px 1fr; } }
+  .thumb img { width: 100%; height: auto; aspect-ratio: 776/470; object-fit: cover; border-radius: 8px; display: block; background: var(--bg); }
+  .note { color: var(--muted); font-size: .85rem; }
   .news h2 a { color: inherit; text-decoration: none; }
   .news h2 a:hover { text-decoration: underline; }
 </style>

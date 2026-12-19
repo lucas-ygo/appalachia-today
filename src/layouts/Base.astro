@@ -18,6 +18,7 @@ const icons: Record<string, string> = {
   events: svg('<path d="M12 2l3 7 7 .6-5.3 4.6 1.6 7L12 17.6 5.7 21.2l1.6-7L2 9.6 9 9z"/>'),
   'nuke-codes': svg('<circle cx="12" cy="12" r="2"/><path d="M12 3a9 9 0 0 1 7.8 4.5L15 10.3A3.6 3.6 0 0 0 12 8.4zM19.8 16.5A9 9 0 0 1 12 21v-5.4a3.6 3.6 0 0 0 3-1.8zM4.2 16.5A9 9 0 0 1 4.2 7.5L9 10.3a3.6 3.6 0 0 0 0 3.6z"/>'),
   'atomic-shop': svg('<path d="M6 7h12l1 13H5z"/><path d="M9 7a3 3 0 0 1 6 0"/>'),
+  guides: svg('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>'),
   more: svg('<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'),
 };
 const pageTitle = title ? `${title} · Appalachia Today` : 'Appalachia Today';
@@ -90,6 +91,14 @@ const pageTitle = title ? `${title} · Appalachia Today` : 'Appalachia Today';
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => navigator.serviceWorker.register(swUrl, { scope: swScope }).catch(() => {}));
       }
+    </script>
+    <script>
+      // Hide remote thumbnails that fail to load so no broken-image box shows.
+      document.querySelectorAll<HTMLImageElement>('.thumb img, .feature img').forEach((img) => {
+        const hide = () => { (img.closest('.thumb') as HTMLElement | null)?.style.setProperty('display', 'none'); if (img.closest('.feature')) img.style.display = 'none'; };
+        img.addEventListener('error', hide);
+        if (img.complete && img.naturalWidth === 0) hide();
+      });
     </script>
     <script>
       const more = document.querySelector<HTMLButtonElement>('.more-btn');

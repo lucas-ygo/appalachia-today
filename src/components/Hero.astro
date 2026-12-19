@@ -1,0 +1,31 @@
+---
+// Original banner art (no Bethesda assets): Appalachian ridgelines under a glowing sky.
+---
+<div class="hero" role="img" aria-label="Illustration of Appalachian mountain ridges under a green-tinted sky">
+  <svg viewBox="0 0 1200 260" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0c140c"/><stop offset=".7" stop-color="#1f3a1b"/><stop offset="1" stop-color="#4a6b22"/>
+      </linearGradient>
+      <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#d9ff9e"/><stop offset=".35" stop-color="#9fe870" stop-opacity=".55"/><stop offset="1" stop-color="#9fe870" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="1200" height="260" fill="url(#sky)"/>
+    <circle cx="880" cy="150" r="130" fill="url(#sun)"/>
+    <circle cx="880" cy="150" r="34" fill="#e6ffc2"/>
+    <g fill="#9fe870" opacity=".6"><circle cx="120" cy="40" r="1.5"/><circle cx="300" cy="70" r="1.2"/><circle cx="520" cy="30" r="1.5"/><circle cx="700" cy="55" r="1"/><circle cx="1050" cy="35" r="1.5"/><circle cx="1130" cy="80" r="1"/></g>
+    <path d="M0 170 L90 120 L170 160 L270 100 L380 165 L470 130 L580 175 L690 115 L800 170 L930 125 L1050 170 L1130 135 L1200 165 V260 H0z" fill="#2c4a22" opacity=".75"/>
+    <path d="M0 205 L110 160 L210 200 L330 150 L450 205 L560 170 L690 210 L820 160 L950 205 L1070 170 L1200 205 V260 H0z" fill="#162616"/>
+    <path d="M0 240 L140 215 L300 240 L470 220 L640 242 L820 222 L1000 242 L1200 225 V260 H0z" fill="#0c140c"/>
+    <g transform="translate(150 150)" fill="#0c140c"><path d="M0 70 V10 L16 0 L32 10 V70z"/><rect x="12" y="30" width="8" height="10" fill="#9fe870" opacity=".8"/></g>
+  </svg>
+  <div class="hero-text"><slot /></div>
+</div>
+<style>
+  .hero { position: relative; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; min-height: 170px; display: flex; align-items: flex-end; }
+  .hero svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero-text { position: relative; padding: 1.2rem 1.25rem; background: linear-gradient(to top, rgba(10,16,10,.85), rgba(10,16,10,0)); width: 100%; }
+  .hero-text :global(h1) { text-shadow: 0 2px 8px #000; }
+  .hero-text :global(.lede) { color: #cfe0c4; margin: 0; }
+</style>

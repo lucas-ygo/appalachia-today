@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { sectionBySlug } from '../lib/sections';
+import { loadData } from '../lib/data';
+const s = sectionBySlug('tools');
+const season = loadData('scoreboard')?.current as { name: string; ends: string | null } | undefined;
+const seasonEnd = season?.ends && !isNaN(Date.parse(season.ends)) ? season.ends : '';
+---
+<Base title={s.title} description={s.blurb}>
+  <h1>{s.title}</h1>
+  <p class="lede">{s.blurb}</p>
+  <div class="grid">
+    <section class="card"><h2><Icon name="daily-ops" size={22} /> Daily Ops reset</h2><p class="big" id="cd-ops">…</p><p>Rotates daily at 1:00 p.m. Eastern.</p></section>
+    <section class="card"><h2><Icon name="scoreboard" size={22} /> Season ends</h2><p class="big" id="cd-season" data-end={seasonEnd}>{seasonEnd ? '…' : 'End date not announced'}</p><p>{season ? season.name : 'Current season'}</p></section>
+  </div>
+  <section class="card list">
+    <h2><Icon name="check" size={22} /> Daily checklist</h2>
+    <p>Saved in this browser only and cleared each local midnight.</p>
+    <ul id="checks">
+      <li><label><input type="checkbox" value="ops"> Run Daily Ops</label></li>
+      <li><label><input type="checkbox" value="challenges"> Daily challenges</label></li>
+      <li><label><input type="checkbox" value="score"> Scoreboard dailies</label></li>
+      <li><label><input type="checkbox" value="vendors"> Sell to vendors (caps reset daily)</label></li>
+      <li><label><input type="checkbox" value="events"> A public event</label></li>
+    </ul>
+  </section>
+</Base>
+<style>
+  .big { font-size: 1.8rem; font-weight: 800; color: var(--accent); margin: .3rem 0; font-variant-numeric: tabular-nums; }
+  h2 { display: flex; align-items: center; gap: .5rem; }
+  .list { margin-top: 1rem; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  label { display: flex; align-items: center; gap: .75rem; min-height: 44px; cursor: pointer; }
+  input { width: 22px; height: 22px; accent-color: var(--accent); }
+</style>
+<script>
+  const fmt = (ms: number) => {
+    const t = Math.max(0, Math.floor(ms / 1000));
+    const d = Math.floor(t / 86400), h = Math.floor(t / 3600) % 24, m = Math.floor(t / 60) % 60, sec = t % 60;
+    return (d ? `${d}d ` : '') + `${h}h ${String(m).padStart(2, '0')}m ${String(sec).padStart(2, '0')}s`;
+  };
+  const etParts = () => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hourCycle: 'h23', hour: 'numeric', minute: 'numeric', second: 'numeric' }).formatToParts(new Date()).map((x) => [x.type, +x.value]));
+    return p as Record<string, number>;
+  };
+  const opsEl = document.getElementById('cd-ops');
+  const seasonEl = document.getElementById('cd-season');
+  const tick = () => {
+    if (opsEl) {
+      const p = etParts();
+      let left = (13 * 3600 - (p.hour * 3600 + p.minute * 60 + p.second));
+      if (left <= 0) left += 86400;
+      opsEl.textContent = fmt(left * 1000);
+    }
+    const end = seasonEl?.dataset.end;
+    if (seasonEl && end) seasonEl.textContent = fmt(Date.parse(end) - Date.now());
+  };
+  tick(); setInterval(tick, 1000);
+
+  const day = new Date().toDateString();
+  const KEY = 'appalachia-checklist';
+  let saved: { day: string; done: string[] } = { day, done: [] };
+  try { const s = JSON.parse(localStorage.getItem(KEY) || ''); if (s.day === day) saved = s; } catch {}
+  document.querySelectorAll<HTMLInputElement>('#checks input').forEach((i) => {
+    i.checked = saved.done.includes(i.value);
+    i.addEventListener('change', () => {
+      saved.done = [...document.querySelectorAll<HTMLInputElement>('#checks input:checked')].map((x) => x.value);
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {}
+    });
+  });
+</script>

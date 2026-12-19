@@ -1,11 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import TodayDeal from '../components/TodayDeal.astro';
+import Hero from '../components/Hero.astro';
+import Icon from '../components/Icon.astro';
 import SectionStatus from '../components/SectionStatus.astro';
 import { sections } from '../lib/sections';
 import { loadData } from '../lib/data';
 
-interface NewsItem { title: string; url: string; published: string; summary?: string; kind?: string }
+interface NewsItem { image?: string | null; title: string; url: string; published: string; summary?: string; kind?: string }
 interface Video { id: string; title: string; channel: string; url: string; thumbnail: string; published: string }
 interface Code { silo: string; code: string }
 
@@ -22,11 +24,20 @@ const latest = newsItems.filter((n) => n !== latestPatch).slice(0, 4);
 const fmtDate = (iso: string) =>
   new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const season = loadData<{ number: number }>('scoreboard')?.current as { number: number; name: string; ends: string | null; ends_text: string } | undefined;
-const more = sections.filter((s) => ['events', 'daily-ops', 'scoreboard', 'atomic-shop'].includes(s.slug));
+const feature = newsItems.find((n) => n.image);
+const more = sections.filter((s) => !['', 'nuke-codes', 'news', 'videos'].includes(s.slug));
 ---
 <Base>
-  <h1>What's live in Appalachia</h1>
-  <p class="lede">An unofficial Fallout 76 dashboard that refreshes itself from public sources every few hours.</p>
+  <Hero>
+    <h1>What's live in Appalachia</h1>
+    <p class="lede">An unofficial Fallout 76 dashboard that refreshes itself from public sources every few hours.</p>
+  </Hero>
+  {feature && (
+    <a class="feature card" href={feature.url} target="_blank" rel="noopener">
+      <img src={feature.image!} alt="" width="388" height="235" referrerpolicy="no-referrer" />
+      <div><span class="badge">{feature.kind === 'Patch notes' ? 'Latest patch notes' : 'Latest news'}</span><h2>{feature.title}</h2><p>{feature.summary}</p><span class="credit">Image: Bethesda Softworks · fallout.bethesda.net</span></div>
+    </a>
+  )}
 
   <div class="dash">
     <section class="card wide">
@@ -99,18 +110,21 @@ const more = sections.filter((s) => ['events', 'daily-ops', 'scoreboard', 'atomi
   <div class="grid">
     {more.map((s) => (
       <a class="card" href={href(s.slug)}>
+        <span class="ico"><Icon name={s.slug} size={26} /></span>
         <h3>{s.short}</h3>
         <p>{s.blurb}</p>
       </a>
     ))}
-    <a class="card" href={href('guides')}>
-      <h3>{sec('guides').short}</h3>
-      <p>{sec('guides').blurb}</p>
-    </a>
   </div>
 </Base>
 
 <style>
+  .feature { display: grid; gap: 1rem; margin-top: 1rem; text-decoration: none; }
+  .feature img { width: 100%; height: auto; border-radius: 8px; aspect-ratio: 776/470; object-fit: cover; }
+  .feature h2 { margin: .4rem 0 .3rem; font-size: 1.25rem; }
+  .credit { font-size: .75rem; color: var(--muted); }
+  @media (min-width: 700px) { .feature { grid-template-columns: 300px 1fr; } }
+  .ico { display: inline-flex; width: 46px; height: 46px; align-items: center; justify-content: center; border-radius: 12px; background: linear-gradient(135deg, #1f3a1b, #0f140f); border: 1px solid var(--line); color: var(--accent); margin-bottom: .5rem; }
   .dash { display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 1.25rem; }
   @media (min-width: 800px) { .dash { grid-template-columns: 1fr 1.6fr; } }
   .dash .card { display: block; }

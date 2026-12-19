@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { guides } from '../../lib/guides';
+export function getStaticPaths() { return guides.map((g) => ({ params: { slug: g.slug }, props: { g } })); }
+const { g } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title={g.title} description={g.blurb}>
+  <p class="crumb"><a href={`${base}/guides/`}>← All guides</a></p>
+  <div class="head"><span class="gico"><Icon name={g.icon} size={34} /></span><div><h1>{g.title}</h1><p class="lede">{g.blurb}</p></div></div>
+  {g.blocks.map((b) => (
+    <section class="card">
+      <h2>{b.h}</h2>
+      {b.p && <p>{b.p}</p>}
+      {b.list && <ul>{b.list.map((i) => <li>{i}</li>)}</ul>}
+    </section>
+  ))}
+  <p class="note">Numbers and perks change with patches. Check current details on <a href={g.wiki.url} rel="noopener">{g.wiki.label}</a> (Fallout Wiki, CC BY-SA 3.0). Written for this site; not official.</p>
+</Base>
+<style>
+  .crumb { margin: 0 0 .5rem; }
+  .head { display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem; }
+  .head h1 { margin: 0; }
+  .head .lede { margin: .2rem 0 0; }
+  .gico { flex: none; display: inline-flex; width: 64px; height: 64px; align-items: center; justify-content: center; border-radius: 14px; background: linear-gradient(135deg, #1f3a1b, #0f140f); border: 1px solid var(--line); color: var(--accent); }
+  section.card { margin-bottom: .75rem; }
+  ul { margin: 0; padding-left: 1.2rem; color: var(--muted); }
+  li { margin: .3rem 0; }
+  .note { color: var(--muted); font-size: .9rem; }
+</style>

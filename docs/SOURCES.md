@@ -22,6 +22,13 @@ is older than the section's `maxAgeHours` (see `src/lib/sections.ts`).
 | Atomic Shop | `data/atomic-shop.json` | Bethesda monthly Atomic Shop article | live (`scrapers/atomic_shop.py`) |
 | Creator videos | `data/videos.json` | YouTube channel RSS (see below) | live (`scrapers/videos.py`) |
 | Daily Ops / Expeditions | — | none | static guide page |
+| Guides & builds | `src/lib/guides.ts` | Written for this site; links to Fallout Wiki | static (9 guides) |
+| Tools & trackers | `src/pages/tools.astro` | Client-side only: Daily Ops reset (1pm ET), season end from `scoreboard.json`, localStorage checklist | static |
+
+### Images (added 2026-12-19)
+- News/home thumbnails: the `image` field of each article from the Bethesda news JSON (Cloudinary URLs), hotlinked at small size, linking to the article, credited "Bethesda Softworks". Hidden automatically if they fail to load. Stored in `data/news.json` as `image`.
+- Video thumbnails: YouTube (i.ytimg.com) via the channel RSS.
+- Everything else (hero banner, section/guide icons) is original SVG in `src/components/Hero.astro` and `Icon.astro`.
 
 ## Picks (verified 2026-12-18, approved by Lucas)
 

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T17:30:24Z",
+  "updated_at": "2026-12-19T13:37:26Z",
   "stale": false,
   "source": "https://fallout.bethesda.net/en/news",
   "items": [
@@ -8,6 +8,7 @@
       "url": "https://fallout.bethesda.net/en-US/news/fallout-76-letter-from-the-directors-2026-recap",
       "published": "2026-12-18T16:00:00.000Z",
       "summary": "Creative Director Jon Rush and Production Director Bill LaCoste reflect on the past year of updates and share what’s to come in 2027!",
+      "image": "https://res.cloudinary.com/dewzjk72j/image/authenticated/s--Gs_Mk_vC--/c_lfill,w_776,h_470/f_auto:image,q_auto/v1/cms/FO76_Terminal_Message_EndYear_Letter_16x9-EN-02-1.jpg-9e436613dd9c6a7b5671df6ac4c6ed1b",
       "kind": "News"
     },
     {
@@ -15,6 +16,7 @@
       "url": "https://fallout.bethesda.net/en-US/news/inside-the-vault-hideouts-public-test-server",
       "published": "2026-12-17T17:00:00.000Z",
       "summary": "Join the Public Test Server to play and provide feedback on the upcoming Hideouts feature, including The Drifter!",
+      "image": "https://res.cloudinary.com/dewzjk72j/image/authenticated/s--4JgNZvYq--/c_lfill,w_776,h_470/f_auto:image,q_auto/v1/cms/RTSV_LS_SlumberMill02.png-b488cdd61b43d7c7d37822ad5e3612b4",
       "kind": "News"
     },
     {
@@ -22,6 +24,7 @@
       "url": "https://bethesda.net/en-US/news/a-wasteland-full-of-cats-is-out-now",
       "published": "2026-12-09T16:00:00.000Z",
       "summary": "A Wasteland Full of Cats, created by Devcats in collaboration with Bethesda, is out now on Steam! Explore a Fallout-inspired world, rescue Fofiño's missing friends, and help real cats find homes along the way.",
+      "image": "https://res.cloudinary.com/dewzjk72j/image/authenticated/s--VnMiR2fK--/c_lfill,w_776,h_470/f_auto:image,q_auto/v1/cms/Wasteland-Key-Art.jpg-f336ec8c75274a7189d27902315a26d2",
       "kind": "News"
     },
     {
@@ -29,6 +32,7 @@
       "url": "https://fallout.bethesda.net/en-US/news/atomic-shop-monthly-update-december-2026",
       "published": "2026-12-01T17:00:00.000Z",
       "summary": "Read on to catch a preview of the latest and greatest items and offers that are currently available in the Atomic Shop this month!",
+      "image": "https://res.cloudinary.com/dewzjk72j/image/authenticated/s--2nOU8Jhy--/c_lfill,w_776,h_470/f_auto:image,q_auto/v1/cms/72_1_Large.png-2d456752058c052f73c4ce60218a524a",
       "kind": "News"
     },
     {
@@ -36,6 +40,7 @@
       "url": "https://fallout.bethesda.net/en-US/news/inside-the-vault-world-pets-and-hideouts-public-test-server",
       "published": "2026-11-13T19:00:00.000Z",
       "summary": "Join the Public Test Server to get an early look at Hideouts and new updates to the World Pets feature!",
+      "image": "https://res.cloudinary.com/dewzjk72j/image/authenticated/s--E-B_Soqf--/c_lfill,w_776,h_470/f_auto:image,q_auto/v1/cms/RTSV_LS_IndustrialSite01.png-1b3887ebd1ca22a200df7950b83e32f2",
       "kind": "News"
     },
     {
@@ -43,6 +48,7 @@
       "url": "https://fallout.bethesda.net/en-US/news/inside-the-vault-world-pets-console-public-test-server-available-now",
       "published": "2026-10-29T14:31:02.568Z",
       "summary": "Get hands on time with the upcoming World Pets and Hideouts features today! The console Public Test Server is available now.",
+      "image": "https://res.cloudinary.com/dewzjk72j/image/authenticated/s--_E5u4M_F--/c_lfill,w_776,h_470/f_auto:image,q_auto/v1/cms/fo76_pet_deathclaw_qfgnzd",
       "kind": "News"
     },
     {
@@ -50,6 +56,7 @@
       "url": "https://fallout.bethesda.net/en-US/news/fallout-76-update-notes-october-20",
       "published": "2026-10-20T14:00:00.000Z",
       "summary": "Our latest update for Fallout 76 brings improvements to Appalachia.",
+      "image": "https://res.cloudinary.com/dewzjk72j/image/authenticated/s--aF-gRW8o--/c_lfill,w_776,h_470/f_auto:image,q_auto/v1/cms/Fallout76_Dawn_MediaDesktopWallpaper_1920x1080-2_zdo0yy",
       "kind": "Patch notes"
     },
     {
@@ -57,6 +64,7 @@
       "url": "https://fallout.bethesda.net/en-US/news/fallout-76-inside-the-vault-pets-pts-return",
       "published": "2026-09-28T18:00:00.000Z",
       "summary": "Join the Public Testing Server on PC to test the latest changes to the World Pets feature as well as experience Bounty Hunting in Skyline Valley!",
+      "image": "https://res.cloudinary.com/dewzjk72j/image/authenticated/s--_E5u4M_F--/c_lfill,w_776,h_470/f_auto:image,q_auto/v1/cms/fo76_pet_deathclaw_qfgnzd",
       "kind": "News"
     },
     {
@@ -64,8 +72,9 @@
       "url": "https://fallout.bethesda.net/en-US/news/fallout-76-the-slasher-release-notes",
       "published": "2026-09-15T21:01:09.000Z",
       "summary": "Pint-Sized fanatics sow chaos throughout Appalachia! Do you have what it takes to claw Appalachia back and stop their reign of terror?",
+      "image": "https://res.cloudinary.com/dewzjk72j/image/authenticated/s--4hF0g-mT--/c_lfill,w_776,h_470/f_auto:image,q_auto/v1/cms/F76_Patch70_Full-1_tdckxp",
       "kind": "News"
     }
   ],
-  "checked_at": "2026-12-19T10:29:54Z"
+  "checked_at": "2026-12-19T13:37:28Z"
 }

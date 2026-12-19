@@ -20,6 +20,7 @@ def build():
                     "url": a["url"],
                     "published": a.get("date_raw"),
                     "summary": (a.get("blurb") or "").strip(),
+                    "image": a["image"] if str(a.get("image") or "").startswith("https://") else None,
                     "kind": "Patch notes" if re.search(r"patch notes|update notes", a["title"], re.I) else "News",
                 })
     items.sort(key=lambda i: i["published"] or "", reverse=True)
