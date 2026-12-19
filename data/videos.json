@@ -1,8 +1,17 @@
 {
-  "updated_at": "2026-12-19T00:56:02Z",
+  "updated_at": "2026-12-19T10:29:54Z",
   "stale": false,
   "source": "https://www.youtube.com/feeds/videos.xml",
   "items": [
+    {
+      "id": "yiSJKAhvt2g",
+      "title": "An Early Look At The New Weapons In Fallout 76 PTS",
+      "channel": "Smashysnow",
+      "channel_url": "https://www.youtube.com/channel/UCH8QtYgeQQog2It8WOACVZg",
+      "url": "https://www.youtube.com/watch?v=yiSJKAhvt2g",
+      "thumbnail": "https://i.ytimg.com/vi/yiSJKAhvt2g/mqdefault.jpg",
+      "published": "2026-12-19T08:37:35+00:00"
+    },
     {
       "id": "rOlYu3Lw3Dk",
       "title": "Gauss Minigun Just Got a Huge Buff! - Fallout 76",
@@ -119,15 +128,6 @@
       "url": "https://www.youtube.com/watch?v=_Fl4kpsMhG4",
       "thumbnail": "https://i.ytimg.com/vi/_Fl4kpsMhG4/mqdefault.jpg",
       "published": "2026-12-13T19:03:37+00:00"
-    },
-    {
-      "id": "lpp_6E7icVE",
-      "title": "Top 5 Best Weapons In Fallout 76 For Season 27!",
-      "channel": "Smashysnow",
-      "channel_url": "https://www.youtube.com/channel/UCH8QtYgeQQog2It8WOACVZg",
-      "url": "https://www.youtube.com/watch?v=lpp_6E7icVE",
-      "thumbnail": "https://i.ytimg.com/vi/lpp_6E7icVE/mqdefault.jpg",
-      "published": "2026-12-13T15:22:01+00:00"
     },
     {
       "id": "52GBCHvr9FQ",
@@ -327,5 +327,6 @@
       "thumbnail": "https://i.ytimg.com/vi/8E5NofJgkwA/mqdefault.jpg",
       "published": "2025-06-01T20:35:37+00:00"
     }
-  ]
+  ],
+  "checked_at": "2026-12-19T10:30:00Z"
 }
