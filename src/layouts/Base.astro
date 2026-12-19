@@ -39,13 +39,19 @@ const pageTitle = title ? `${title} · Appalachia Today` : 'Appalachia Today';
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Appalachia" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Appalachia Today" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={`https://lucas-ygo.github.io${base}/og-image.png`} />
+    <meta name="twitter:card" content="summary_large_image" />
     <title>{pageTitle}</title>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap header-row">
-        <a class="brand" href={href('')}>Appalachia <span>Today</span></a>
+        <a class="brand" href={href('')}><img src={`${base}/logo.svg`} alt="" width="32" height="32" />Appalachia <span>Today</span></a>
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
         <nav id="site-nav" class="site-nav" aria-label="Sections">
             <ul>
