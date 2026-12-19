@@ -11,9 +11,16 @@ const weeks = file?.items ?? [];
 const toMs = (d?: string | null) => (d ? Date.parse(d + ' 12:00 UTC') : NaN);
 let currentIdx = weeks.findIndex((w) => Date.now() <= toMs(w.daily[w.daily.length - 1]?.date) + 86400000);
 if (currentIdx < 0) currentIdx = weeks.length - 1;
+const hero = file?.image as { url: string; alt: string } | null | undefined;
 const perks = (file?.perks as { title: string; text: string }[] | undefined) ?? [];
 ---
 <SectionPage slug="atomic-shop">
+  {hero && (
+    <a class="hero" href={file?.article_url as string} rel="noopener">
+      <img src={hero.url} alt={hero.alt} loading="lazy" onerror="this.closest('a').hidden=true" />
+      <span>Image: Bethesda Softworks, from the {file?.article_title as string} article</span>
+    </a>
+  )}
   <div class="card"><h2>Today's deal</h2><TodayDeal /><p class="note">Daily deals run from 12:00 p.m. ET to 12:00 p.m. ET the next day and may change.</p></div>
   {perks.length > 0 && (
     <div class="grid">
@@ -52,6 +59,9 @@ const perks = (file?.perks as { title: string; text: string }[] | undefined) ?? 
   }
 </script>
 <style>
+  .hero { display: block; margin-bottom: 1rem; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+  .hero img { width: 100%; max-height: 220px; object-fit: cover; display: block; }
+  .hero span { display: block; font-size: .75rem; color: var(--muted); padding: .25rem .6rem; }
   .weeks { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.25rem; }
   .week { border: 1px solid var(--line); border-radius: var(--radius); padding: .6rem 1rem; background: var(--panel); }
   .week:not([open]) { opacity: .75; }

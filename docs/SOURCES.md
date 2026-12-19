@@ -28,6 +28,7 @@ is older than the section's `maxAgeHours` (see `src/lib/sections.ts`).
 ### Images (added 2026-12-19)
 - News/home thumbnails: the `image` field of each article from the Bethesda news JSON (Cloudinary URLs), hotlinked at small size, linking to the article, credited "Bethesda Softworks". Hidden automatically if they fail to load. Stored in `data/news.json` as `image`.
 - Video thumbnails: YouTube (i.ytimg.com) via the channel RSS.
+- Atomic Shop: one hero banner from the monthly article (the first Cloudinary `<img>` with a 1920w srcSet), stored as `image` in `data/atomic-shop.json`, hotlinked, linked to the article, credited, hidden on load failure. The article has no per-item images, and the Fallout wiki has no reliable item-to-image mapping (search returned wrong files, images are Bethesda art), so individual items have no pictures.
 - Everything else (hero banner, section/guide icons) is original SVG in `src/components/Hero.astro` and `Icon.astro`.
 
 ## Picks (verified 2026-12-18, approved by Lucas)

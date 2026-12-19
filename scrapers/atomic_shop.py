@@ -65,7 +65,13 @@ def build():
         mon = MONTHS.index(md.split()[0]) + 1
         return f"{md}, {year + (1 if mon < art_month else 0)}"
     p = Article()
-    p.feed(http_text(art["url"]))
+    html = http_text(art["url"])
+    p.feed(html)
+    # The article carries one hero image (no per-item art). Keep the 1920w banner URL as-is (signed Cloudinary URL).
+    hero = None
+    m = re.search(r'<img alt="([^"]*)"[^>]*srcSet="(https://res\.cloudinary\.com/[^" ]+) 1920w"', html)
+    if m:
+        hero = {"url": m[2], "alt": m[1].replace("&#x27;", "'")}
     weeks, extras, week, section, last_p = [], [], None, None, ""
     for kind, v in p.events:
         if kind == "h3" and v.lower().startswith("week of"):
@@ -94,6 +100,7 @@ def build():
         "article_title": art["title"],
         "article_url": art["url"],
         "article_date": art["date_raw"],
+        "image": hero,
         "perks": [e for e in extras if e["text"]],
         "items": weeks,
     }

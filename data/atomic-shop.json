@@ -1,10 +1,14 @@
 {
-  "updated_at": "2026-12-19T14:12:59Z",
+  "updated_at": "2026-12-19T15:57:59Z",
   "stale": false,
   "source": "https://fallout.bethesda.net/en/news (tag atomic-shop)",
   "article_title": "Atomic Shop Monthly Update: December 2026",
   "article_url": "https://fallout.bethesda.net/en-US/news/atomic-shop-monthly-update-december-2026",
   "article_date": "2026-12-01T17:00:00.000Z",
+  "image": {
+    "url": "https://res.cloudinary.com/dewzjk72j/image/authenticated/s--S5DSm1aU--/c_lfill,w_1920,h_720/f_auto:image,q_auto/v1/cms/72_1_Large.png-2d456752058c052f73c4ce60218a524a",
+    "alt": "A Fallout 76 character in a blue Vault suit checks a Pip-Boy beside a black dog outside Mr. Fuzzy's Pet Daycare, marked by a neon cat sign"
+  },
   "perks": [
     {
       "title": "Fallout 1st – December",
@@ -435,5 +439,5 @@
       "note": "Starting December 29, the Quantum Bundle is available in the shop for a limited time!"
     }
   ],
-  "checked_at": "2026-12-19T14:13:00Z"
+  "checked_at": "2026-12-19T15:57:59Z"
 }
