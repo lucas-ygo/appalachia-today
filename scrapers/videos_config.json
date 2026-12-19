@@ -1,0 +1,14 @@
+{
+  "_comment": "Edit this list to add/remove creators. channel_id is the UC… id (find it in the channel's page source or YouTube 'Share > Copy channel ID'). fo76_only=true keeps only videos whose title mentions Fallout 76 (for channels that cover other games).",
+  "max_per_channel": 8,
+  "max_total": 36,
+  "channels": [
+    {"name": "Smashysnow", "channel_id": "UCH8QtYgeQQog2It8WOACVZg", "fo76_only": true},
+    {"name": "DTDGamer", "channel_id": "UCqn0fN2KmOA_tE_JQ3yiNTw", "fo76_only": true},
+    {"name": "TYR", "channel_id": "UCkNFdyNGOVScg4zjtX41WQw", "fo76_only": true},
+    {"name": "Mister Church", "channel_id": "UClLhC8iU25BPTYM_v9HGV7g", "fo76_only": true},
+    {"name": "TNG", "channel_id": "UCuFoE9Mw-ozRuah1Ue5LIhw", "fo76_only": true},
+    {"name": "JACKxBONE", "channel_id": "UC4P87kZD0plnv5_6wwniHCg", "fo76_only": true},
+    {"name": "Moonlight Cowboy", "channel_id": "UCz5AhDn7M0TQP5N4SYJLG_A", "fo76_only": true}
+  ]
+}

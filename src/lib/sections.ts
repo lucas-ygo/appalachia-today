@@ -20,6 +20,7 @@ export const sections: Section[] = [
   { slug: 'nuke-codes', title: 'Nuke codes', short: 'Nuke codes', blurb: "This week's silo codes for Alpha, Bravo and Charlie.", data: 'nuke-codes', maxAgeHours: 8 },
   { slug: 'atomic-shop', title: 'Atomic Shop', short: 'Atomic Shop', blurb: 'Featured bundles and the daily 50% off deal for the month.', data: 'atomic-shop', maxAgeHours: 48 },
   { slug: 'news', title: 'Patch notes & news', short: 'News', blurb: 'Official patch notes and announcements.', data: 'news', maxAgeHours: 12 },
+  { slug: 'videos', title: 'Creator videos', short: 'Videos', blurb: 'Recent Fallout 76 videos from community creators. Shorts are left out.', data: 'videos', maxAgeHours: 24 },
   { slug: 'guides', title: 'Guides & builds', short: 'Guides', blurb: 'Evergreen guides and build ideas.' },
 ];
 

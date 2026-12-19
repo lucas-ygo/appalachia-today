@@ -20,6 +20,7 @@ is older than the section's `maxAgeHours` (see `src/lib/sections.ts`).
 | Scoreboard / season | `data/scoreboard.json` | Fallout wiki MediaWiki API | live (`scrapers/season.py`) |
 | Events & reward pools | `data/events.json` | Wiki event list + news announcements (from news.json) | live, partial (`scrapers/events.py`) |
 | Atomic Shop | `data/atomic-shop.json` | Bethesda monthly Atomic Shop article | live (`scrapers/atomic_shop.py`) |
+| Creator videos | `data/videos.json` | YouTube channel RSS (see below) | live (`scrapers/videos.py`) |
 | Daily Ops / Expeditions | — | none | static guide page |
 
 ## Picks (verified 2026-12-18, approved by Lucas)
@@ -79,3 +80,11 @@ Fallout wiki notes (apply to all wiki picks): API `https://fallout.fandom.com/ap
 - Season (`season.py`): parses the wikitable in section 5 of "Fallout 76 seasons". The current season is the highest number. The wiki's Rewards section for season 27 is an empty "Section needed" stub, so rewards are link-out only. Skips itself if the file is under 11h old.
 - Events (`events.py`): parses the wikitable in section 3 of "Fallout 76 public events" (name, location). Page layout changes would trip the validator (needs 15+ events). Skips if file under 23h old. The page's announcements strip filters news.json by title keywords at build time.
 - Atomic Shop (`atomic_shop.py`): finds the newest "Monthly Update" via the news endpoint `tag=atomic-shop`, then parses the article HTML with `html.parser` (h3 "Week of …" > h4 "Featured Offers"/"Weekly Offers" > tables; Fallout 1st and plushie perks are the h4s before the first week). Daily deals have dates, so the front end (`TodayDeal.astro`) picks today's deal in the browser (deal day rolls over at 12:00 ET). A day with no matching row shows nothing.
+
+## Creator videos (added 2026-12-19)
+
+- File: `data/videos.json`, scraper `scrapers/videos.py`, creator list in `scrapers/videos_config.json` (edit this to add/remove channels; `fo76_only` keeps only titles mentioning Fallout 76). Stdlib only; runs every 4h in `scrape.yml`.
+- Source: YouTube channel RSS `https://www.youtube.com/feeds/videos.xml?channel_id=<UC…>` (no key, latest 15 per channel). One request per channel per run, descriptive User-Agent.
+- Shorts filter: drop entries tagged `#short(s)` and any id where `HEAD https://www.youtube.com/shorts/<id>` returns 200 (normal videos answer 3xx redirect to /watch). If YouTube changes this behaviour, only the `is_short` function needs fixing.
+- Item fields: `id, title, channel, channel_url, url, thumbnail (i.ytimg.com), published`. Thumbnails are YouTube's own, hotlinked; videos are linked out, never embedded.
+- A dead channel feed is skipped; if all fail the last good file is kept and marked stale.

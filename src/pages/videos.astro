@@ -1,0 +1,31 @@
+---
+import SectionPage from '../components/SectionPage.astro';
+import { loadData } from '../lib/data';
+
+interface Video { id: string; title: string; channel: string; channel_url: string; url: string; thumbnail: string; published: string }
+const items = loadData<Video>('videos')?.items ?? [];
+---
+<SectionPage slug="videos">
+  <ul class="videos">
+    {items.map((v) => (
+      <li class="card">
+        <a class="thumb" href={v.url} rel="noopener" target="_blank" aria-label={`Watch on YouTube: ${v.title}`}>
+          <img src={v.thumbnail} alt="" loading="lazy" width="320" height="180" referrerpolicy="no-referrer" />
+        </a>
+        <h2><a href={v.url} rel="noopener" target="_blank">{v.title}</a></h2>
+        <p><a href={v.channel_url} rel="noopener" target="_blank">{v.channel}</a> · <time datetime={v.published}>{new Date(v.published).toDateString()}</time></p>
+      </li>
+    ))}
+  </ul>
+  <p class="credit">Videos belong to their creators and open on YouTube. Not affiliated with or endorsed by these channels.</p>
+</SectionPage>
+<style>
+  .videos { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .videos .thumb { display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: .5rem; background: #0b100b; margin-bottom: .5rem; }
+  .videos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .videos h2 { font-size: 1rem; margin: 0 0 .25rem; }
+  .videos h2 a { color: inherit; text-decoration: none; }
+  .videos h2 a:hover { text-decoration: underline; }
+  .videos p { margin: 0; font-size: .85rem; }
+  .credit { margin-top: 1rem; font-size: .8rem; opacity: .7; }
+</style>

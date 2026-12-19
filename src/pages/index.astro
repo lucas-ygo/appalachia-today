@@ -6,6 +6,7 @@ import { sections } from '../lib/sections';
 import { loadData } from '../lib/data';
 
 interface NewsItem { title: string; url: string; published: string; summary?: string; kind?: string }
+interface Video { id: string; title: string; channel: string; url: string; thumbnail: string; published: string }
 interface Code { silo: string; code: string }
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -14,6 +15,7 @@ const sec = (slug: string) => sections.find((s) => s.slug === slug)!;
 
 const news = loadData<NewsItem>('news');
 const codes = loadData<Code>('nuke-codes');
+const videos = (loadData<Video>('videos')?.items ?? []).slice(0, 3);
 const newsItems = news?.items ?? [];
 const latestPatch = newsItems.find((n) => /patch notes/i.test(n.title));
 const latest = newsItems.filter((n) => n !== latestPatch).slice(0, 4);
@@ -60,6 +62,22 @@ const more = sections.filter((s) => ['events', 'daily-ops', 'scoreboard', 'atomi
         </ul>
       ) : !latestPatch && <p>No news available yet.</p>}
       <p class="more"><a href={href('news')}>All news →</a></p>
+    </section>
+
+    <section class="card wide">
+      <h2><a href={href('videos')}>Creator videos</a></h2>
+      <SectionStatus data="videos" maxAgeHours={sec('videos').maxAgeHours} />
+      {videos.length > 0 ? (
+        <ul class="news">
+          {videos.map((v) => (
+            <li>
+              <a href={v.url} rel="noopener" target="_blank">{v.title}</a>
+              <time datetime={v.published}>{v.channel} · {fmtDate(v.published)}</time>
+            </li>
+          ))}
+        </ul>
+      ) : <p>No videos available yet.</p>}
+      <p class="more"><a href={href('videos')}>All videos →</a></p>
     </section>
   </div>
 
