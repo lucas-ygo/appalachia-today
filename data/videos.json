@@ -1,8 +1,17 @@
 {
-  "updated_at": "2026-12-20T14:33:52Z",
+  "updated_at": "2026-12-20T20:05:58Z",
   "stale": false,
   "source": "https://www.youtube.com/feeds/videos.xml",
   "items": [
+    {
+      "id": "dLoaaOf9pPg",
+      "title": "The Ultimate Guide For Bloodied Low Health Builds (ALL SECRETS & MECHANICS) - Fallout 76",
+      "channel": "Smashysnow",
+      "channel_url": "https://www.youtube.com/channel/UCH8QtYgeQQog2It8WOACVZg",
+      "url": "https://www.youtube.com/watch?v=dLoaaOf9pPg",
+      "thumbnail": "https://i.ytimg.com/vi/dLoaaOf9pPg/mqdefault.jpg",
+      "published": "2026-12-20T17:26:14+00:00"
+    },
     {
       "id": "yiSJKAhvt2g",
       "title": "An Early Look At The New Weapons In Fallout 76 PTS",
@@ -110,15 +119,6 @@
       "url": "https://www.youtube.com/watch?v=D7gbnR22QKg",
       "thumbnail": "https://i.ytimg.com/vi/D7gbnR22QKg/mqdefault.jpg",
       "published": "2026-12-14T23:00:22+00:00"
-    },
-    {
-      "id": "ljvuwYtnCYU",
-      "title": "3 Insane New Weapons You NEED To See In Fallout 76 Season 28",
-      "channel": "Smashysnow",
-      "channel_url": "https://www.youtube.com/channel/UCH8QtYgeQQog2It8WOACVZg",
-      "url": "https://www.youtube.com/watch?v=ljvuwYtnCYU",
-      "thumbnail": "https://i.ytimg.com/vi/ljvuwYtnCYU/mqdefault.jpg",
-      "published": "2026-12-14T14:34:30+00:00"
     },
     {
       "id": "_Fl4kpsMhG4",
@@ -328,5 +328,5 @@
       "published": "2025-06-01T20:35:37+00:00"
     }
   ],
-  "checked_at": "2026-12-20T14:34:13Z"
+  "checked_at": "2026-12-20T20:06:04Z"
 }
