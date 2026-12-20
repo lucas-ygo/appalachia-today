@@ -1,11 +1,20 @@
 {
-  "updated_at": "2026-12-20T20:05:58Z",
+  "updated_at": "2026-12-20T23:35:21Z",
   "stale": false,
   "source": "https://www.youtube.com/feeds/videos.xml",
   "items": [
     {
+      "id": "S5N4_zTaj7I",
+      "title": "Hunting For More Raid Caches To Stack Up - Fallout 76",
+      "channel": "Smashysnow",
+      "channel_url": "https://www.youtube.com/channel/UCH8QtYgeQQog2It8WOACVZg",
+      "url": "https://www.youtube.com/watch?v=S5N4_zTaj7I",
+      "thumbnail": "https://i.ytimg.com/vi/S5N4_zTaj7I/mqdefault.jpg",
+      "published": "2026-12-20T21:33:01+00:00"
+    },
+    {
       "id": "dLoaaOf9pPg",
-      "title": "The Ultimate Guide For Bloodied Low Health Builds (ALL SECRETS & MECHANICS) - Fallout 76",
+      "title": "Updated Bloodied Sneak Build (ALL SECRETS & MECHANICS) - Fallout 76",
       "channel": "Smashysnow",
       "channel_url": "https://www.youtube.com/channel/UCH8QtYgeQQog2It8WOACVZg",
       "url": "https://www.youtube.com/watch?v=dLoaaOf9pPg",
@@ -101,15 +110,6 @@
       "url": "https://www.youtube.com/watch?v=BzZ-UUalC-I",
       "thumbnail": "https://i.ytimg.com/vi/BzZ-UUalC-I/mqdefault.jpg",
       "published": "2026-12-15T19:00:12+00:00"
-    },
-    {
-      "id": "ifT88ozinlY",
-      "title": "How To Get The Raid Cache as a Solo Noob Player (SOLO GUID) Fallout 76",
-      "channel": "Smashysnow",
-      "channel_url": "https://www.youtube.com/channel/UCH8QtYgeQQog2It8WOACVZg",
-      "url": "https://www.youtube.com/watch?v=ifT88ozinlY",
-      "thumbnail": "https://i.ytimg.com/vi/ifT88ozinlY/mqdefault.jpg",
-      "published": "2026-12-15T15:08:55+00:00"
     },
     {
       "id": "D7gbnR22QKg",
@@ -328,5 +328,5 @@
       "published": "2025-06-01T20:35:37+00:00"
     }
   ],
-  "checked_at": "2026-12-20T20:06:04Z"
+  "checked_at": "2026-12-20T23:35:27Z"
 }
