@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-21T05:42:24Z",
+  "updated_at": "2026-12-21T17:56:04Z",
   "stale": false,
   "source": "https://www.youtube.com/feeds/videos.xml",
   "items": [
     {
-      "id": "PDtyIekfeT4",
-      "title": "Hunting For More Raid Caches To Stack Up - Fallout 76",
-      "channel": "Smashysnow",
-      "channel_url": "https://www.youtube.com/channel/UCH8QtYgeQQog2It8WOACVZg",
-      "url": "https://www.youtube.com/watch?v=PDtyIekfeT4",
-      "thumbnail": "https://i.ytimg.com/vi/PDtyIekfeT4/mqdefault.jpg",
-      "published": "2026-12-21T00:15:03+00:00"
+      "id": "Vo2ScYlmSIU",
+      "title": "Fallout 76 Camp Tutorial | How To Build At This Pre-Existing Building Near Mount Blair | Guide",
+      "channel": "Moonlight Cowboy",
+      "channel_url": "https://www.youtube.com/channel/UCz5AhDn7M0TQP5N4SYJLG_A",
+      "url": "https://www.youtube.com/watch?v=Vo2ScYlmSIU",
+      "thumbnail": "https://i.ytimg.com/vi/Vo2ScYlmSIU/mqdefault.jpg",
+      "published": "2026-12-21T14:09:33+00:00"
     },
     {
       "id": "S5N4_zTaj7I",
@@ -19,7 +19,16 @@
       "channel_url": "https://www.youtube.com/channel/UCH8QtYgeQQog2It8WOACVZg",
       "url": "https://www.youtube.com/watch?v=S5N4_zTaj7I",
       "thumbnail": "https://i.ytimg.com/vi/S5N4_zTaj7I/mqdefault.jpg",
-      "published": "2026-12-20T21:33:01+00:00"
+      "published": "2026-12-21T13:01:06+00:00"
+    },
+    {
+      "id": "PDtyIekfeT4",
+      "title": "Hunting For More Raid Caches To Stack Up - Fallout 76",
+      "channel": "Smashysnow",
+      "channel_url": "https://www.youtube.com/channel/UCH8QtYgeQQog2It8WOACVZg",
+      "url": "https://www.youtube.com/watch?v=PDtyIekfeT4",
+      "thumbnail": "https://i.ytimg.com/vi/PDtyIekfeT4/mqdefault.jpg",
+      "published": "2026-12-21T00:15:03+00:00"
     },
     {
       "id": "dLoaaOf9pPg",
@@ -238,15 +247,6 @@
       "published": "2026-11-24T21:01:39+00:00"
     },
     {
-      "id": "aY-JyXgr8UU",
-      "title": "Fallout 76 Camp Tutorial | How To Build Under The Bridge Near Athens in Burning Springs | Guide",
-      "channel": "Moonlight Cowboy",
-      "channel_url": "https://www.youtube.com/channel/UCz5AhDn7M0TQP5N4SYJLG_A",
-      "url": "https://www.youtube.com/watch?v=aY-JyXgr8UU",
-      "thumbnail": "https://i.ytimg.com/vi/aY-JyXgr8UU/mqdefault.jpg",
-      "published": "2026-11-24T15:24:14+00:00"
-    },
-    {
       "id": "nCiSDCqK-JI",
       "title": "bethesda thanks FO76 players for 8 YEARS by locking NEW punch card machine in EXCLUSIVE FO1st bundle",
       "channel": "Mister Church",
@@ -328,5 +328,5 @@
       "published": "2025-06-01T20:35:37+00:00"
     }
   ],
-  "checked_at": "2026-12-21T05:42:29Z"
+  "checked_at": "2026-12-21T17:56:10Z"
 }
