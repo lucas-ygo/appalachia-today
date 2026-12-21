@@ -1,8 +1,17 @@
 {
-  "updated_at": "2026-12-20T23:35:21Z",
+  "updated_at": "2026-12-21T05:42:24Z",
   "stale": false,
   "source": "https://www.youtube.com/feeds/videos.xml",
   "items": [
+    {
+      "id": "PDtyIekfeT4",
+      "title": "Hunting For More Raid Caches To Stack Up - Fallout 76",
+      "channel": "Smashysnow",
+      "channel_url": "https://www.youtube.com/channel/UCH8QtYgeQQog2It8WOACVZg",
+      "url": "https://www.youtube.com/watch?v=PDtyIekfeT4",
+      "thumbnail": "https://i.ytimg.com/vi/PDtyIekfeT4/mqdefault.jpg",
+      "published": "2026-12-21T00:15:03+00:00"
+    },
     {
       "id": "S5N4_zTaj7I",
       "title": "Hunting For More Raid Caches To Stack Up - Fallout 76",
@@ -83,15 +92,6 @@
       "url": "https://www.youtube.com/watch?v=_7cPyyfDuAo",
       "thumbnail": "https://i.ytimg.com/vi/_7cPyyfDuAo/mqdefault.jpg",
       "published": "2026-12-17T16:49:06+00:00"
-    },
-    {
-      "id": "DUY1Afe-Jus",
-      "title": "I Just Discovered a SECRET Infinite Junk Glitch (Try Before Patch!) Fallout 76!",
-      "channel": "Smashysnow",
-      "channel_url": "https://www.youtube.com/channel/UCH8QtYgeQQog2It8WOACVZg",
-      "url": "https://www.youtube.com/watch?v=DUY1Afe-Jus",
-      "thumbnail": "https://i.ytimg.com/vi/DUY1Afe-Jus/mqdefault.jpg",
-      "published": "2026-12-16T15:14:12+00:00"
     },
     {
       "id": "NfrwX4DHeOs",
@@ -328,5 +328,5 @@
       "published": "2025-06-01T20:35:37+00:00"
     }
   ],
-  "checked_at": "2026-12-20T23:35:27Z"
+  "checked_at": "2026-12-21T05:42:29Z"
 }
