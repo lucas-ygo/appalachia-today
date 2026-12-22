@@ -1,8 +1,17 @@
 {
-  "updated_at": "2026-12-22T11:38:37Z",
+  "updated_at": "2026-12-22T19:21:33Z",
   "stale": false,
   "source": "https://www.youtube.com/feeds/videos.xml",
   "items": [
+    {
+      "id": "awrcg7qNjRM",
+      "title": "Making a Broken Build With AI In Fallout 76",
+      "channel": "Smashysnow",
+      "channel_url": "https://www.youtube.com/channel/UCH8QtYgeQQog2It8WOACVZg",
+      "url": "https://www.youtube.com/watch?v=awrcg7qNjRM",
+      "thumbnail": "https://i.ytimg.com/vi/awrcg7qNjRM/mqdefault.jpg",
+      "published": "2026-12-22T18:23:43+00:00"
+    },
     {
       "id": "Vo2ScYlmSIU",
       "title": "Fallout 76 Camp Tutorial | How To Build At This Pre-Existing Building Near Mount Blair | Guide",
@@ -23,7 +32,7 @@
     },
     {
       "id": "PDtyIekfeT4",
-      "title": "Hunting For More Raid Caches To Stack Up - Fallout 76",
+      "title": "Making a Broken Build With AI In Fallout 76",
       "channel": "Smashysnow",
       "channel_url": "https://www.youtube.com/channel/UCH8QtYgeQQog2It8WOACVZg",
       "url": "https://www.youtube.com/watch?v=PDtyIekfeT4",
@@ -92,15 +101,6 @@
       "url": "https://www.youtube.com/watch?v=_r-rthgy4Mg",
       "thumbnail": "https://i.ytimg.com/vi/_r-rthgy4Mg/mqdefault.jpg",
       "published": "2026-12-17T23:00:18+00:00"
-    },
-    {
-      "id": "_7cPyyfDuAo",
-      "title": "New XP Method With Pets (Try This NOW!) - Fallout 76",
-      "channel": "Smashysnow",
-      "channel_url": "https://www.youtube.com/channel/UCH8QtYgeQQog2It8WOACVZg",
-      "url": "https://www.youtube.com/watch?v=_7cPyyfDuAo",
-      "thumbnail": "https://i.ytimg.com/vi/_7cPyyfDuAo/mqdefault.jpg",
-      "published": "2026-12-17T16:49:06+00:00"
     },
     {
       "id": "NfrwX4DHeOs",
@@ -328,5 +328,5 @@
       "published": "2025-05-31T19:17:54+00:00"
     }
   ],
-  "checked_at": "2026-12-22T11:38:43Z"
+  "checked_at": "2026-12-22T19:21:39Z"
 }
