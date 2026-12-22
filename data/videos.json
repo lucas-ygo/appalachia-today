@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T17:56:04Z",
+  "updated_at": "2026-12-22T02:09:52Z",
   "stale": false,
   "source": "https://www.youtube.com/feeds/videos.xml",
   "items": [
@@ -146,15 +146,6 @@
       "url": "https://www.youtube.com/watch?v=52GBCHvr9FQ",
       "thumbnail": "https://i.ytimg.com/vi/52GBCHvr9FQ/mqdefault.jpg",
       "published": "2026-12-10T23:00:19+00:00"
-    },
-    {
-      "id": "0Nkw720p9NE",
-      "title": "The NEW Meta Weapon Build (7k Damage Per Shot) in Fallout 76!",
-      "channel": "JACKxBONE",
-      "channel_url": "https://www.youtube.com/channel/UC4P87kZD0plnv5_6wwniHCg",
-      "url": "https://www.youtube.com/watch?v=0Nkw720p9NE",
-      "thumbnail": "https://i.ytimg.com/vi/0Nkw720p9NE/mqdefault.jpg",
-      "published": "2026-12-09T23:00:20+00:00"
     },
     {
       "id": "gEIzCW_13KY",
@@ -326,7 +317,16 @@
       "url": "https://www.youtube.com/watch?v=8E5NofJgkwA",
       "thumbnail": "https://i.ytimg.com/vi/8E5NofJgkwA/mqdefault.jpg",
       "published": "2025-06-01T20:35:37+00:00"
+    },
+    {
+      "id": "3U8no63qyrA",
+      "title": "This Weeks BEST CAMP BUILDS! Fallout 76 Top 5 Camps",
+      "channel": "TNG",
+      "channel_url": "https://www.youtube.com/channel/UCuFoE9Mw-ozRuah1Ue5LIhw",
+      "url": "https://www.youtube.com/watch?v=3U8no63qyrA",
+      "thumbnail": "https://i.ytimg.com/vi/3U8no63qyrA/mqdefault.jpg",
+      "published": "2025-05-31T19:17:54+00:00"
     }
   ],
-  "checked_at": "2026-12-21T17:56:10Z"
+  "checked_at": "2026-12-22T02:09:59Z"
 }
