@@ -1,8 +1,17 @@
 {
-  "updated_at": "2026-12-23T00:30:25Z",
+  "updated_at": "2026-12-23T11:29:51Z",
   "stale": false,
   "source": "https://www.youtube.com/feeds/videos.xml",
   "items": [
+    {
+      "id": "PDtyIekfeT4",
+      "title": "Making a Broken Build With AI In Fallout 76",
+      "channel": "Smashysnow",
+      "channel_url": "https://www.youtube.com/channel/UCH8QtYgeQQog2It8WOACVZg",
+      "url": "https://www.youtube.com/watch?v=PDtyIekfeT4",
+      "thumbnail": "https://i.ytimg.com/vi/PDtyIekfeT4/mqdefault.jpg",
+      "published": "2026-12-23T00:48:46+00:00"
+    },
     {
       "id": "nRhkmpqCINQ",
       "title": "BAD look! HONEST atomic shop update review of the Robco Christmas Bundle | Fallout 76",
@@ -38,15 +47,6 @@
       "url": "https://www.youtube.com/watch?v=S5N4_zTaj7I",
       "thumbnail": "https://i.ytimg.com/vi/S5N4_zTaj7I/mqdefault.jpg",
       "published": "2026-12-21T13:01:06+00:00"
-    },
-    {
-      "id": "PDtyIekfeT4",
-      "title": "Making a Broken Build With AI In Fallout 76",
-      "channel": "Smashysnow",
-      "channel_url": "https://www.youtube.com/channel/UCH8QtYgeQQog2It8WOACVZg",
-      "url": "https://www.youtube.com/watch?v=PDtyIekfeT4",
-      "thumbnail": "https://i.ytimg.com/vi/PDtyIekfeT4/mqdefault.jpg",
-      "published": "2026-12-21T00:15:03+00:00"
     },
     {
       "id": "dLoaaOf9pPg",
@@ -328,5 +328,5 @@
       "published": "2025-05-31T19:17:54+00:00"
     }
   ],
-  "checked_at": "2026-12-23T00:30:32Z"
+  "checked_at": "2026-12-23T11:29:59Z"
 }
