@@ -1,8 +1,17 @@
 {
-  "updated_at": "2026-12-23T11:29:51Z",
+  "updated_at": "2026-12-23T19:00:29Z",
   "stale": false,
   "source": "https://www.youtube.com/feeds/videos.xml",
   "items": [
+    {
+      "id": "T1sCr9-yzb8",
+      "title": "Over 100 New Mods For Weapons, Lets Test Them - Fallout 76 PTS",
+      "channel": "Smashysnow",
+      "channel_url": "https://www.youtube.com/channel/UCH8QtYgeQQog2It8WOACVZg",
+      "url": "https://www.youtube.com/watch?v=T1sCr9-yzb8",
+      "thumbnail": "https://i.ytimg.com/vi/T1sCr9-yzb8/mqdefault.jpg",
+      "published": "2026-12-23T16:11:18+00:00"
+    },
     {
       "id": "PDtyIekfeT4",
       "title": "Making a Broken Build With AI In Fallout 76",
@@ -23,7 +32,7 @@
     },
     {
       "id": "awrcg7qNjRM",
-      "title": "Making a Broken Build With AI In Fallout 76",
+      "title": "Over 100 New Mods For Weapons, Lets Test Them - Fallout 76 PTS",
       "channel": "Smashysnow",
       "channel_url": "https://www.youtube.com/channel/UCH8QtYgeQQog2It8WOACVZg",
       "url": "https://www.youtube.com/watch?v=awrcg7qNjRM",
@@ -92,15 +101,6 @@
       "url": "https://www.youtube.com/watch?v=tFxIwSFoSsc",
       "thumbnail": "https://i.ytimg.com/vi/tFxIwSFoSsc/mqdefault.jpg",
       "published": "2026-12-18T02:14:02+00:00"
-    },
-    {
-      "id": "tp9Tj2u5_eg",
-      "title": "We Just Got Tons Of New Unique Weapons! - Fallout 76",
-      "channel": "Smashysnow",
-      "channel_url": "https://www.youtube.com/channel/UCH8QtYgeQQog2It8WOACVZg",
-      "url": "https://www.youtube.com/watch?v=tp9Tj2u5_eg",
-      "thumbnail": "https://i.ytimg.com/vi/tp9Tj2u5_eg/mqdefault.jpg",
-      "published": "2026-12-17T23:10:37+00:00"
     },
     {
       "id": "_r-rthgy4Mg",
@@ -328,5 +328,5 @@
       "published": "2025-05-31T19:17:54+00:00"
     }
   ],
-  "checked_at": "2026-12-23T11:29:59Z"
+  "checked_at": "2026-12-23T19:00:34Z"
 }
