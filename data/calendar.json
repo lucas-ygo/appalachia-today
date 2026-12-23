@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T19:21:40Z",
+  "updated_at": "2026-12-23T00:30:34Z",
   "stale": false,
   "source": "https://nukaknights.com/events-calendar.html",
   "items": [
@@ -8,13 +8,6 @@
       "start": "2026-12-15T17:00:00Z",
       "end": "2026-12-29T17:00:00Z",
       "url": "https://nukaknights.com/events/6260987344018992/holiday-scorched/",
-      "kind": "event"
-    },
-    {
-      "name": "Winter Seasonal Fish Arrive",
-      "start": "2026-12-22T17:00:00Z",
-      "end": "2026-12-22T18:00:00Z",
-      "url": "https://nukaknights.com/events/6260987344019001/winter-seasonal-fish-arrive/",
       "kind": "event"
     },
     {
@@ -237,5 +230,5 @@
     "name": "Nuka Knights",
     "url": "https://nukaknights.com"
   },
-  "checked_at": "2026-12-22T19:21:42Z"
+  "checked_at": "2026-12-23T00:30:36Z"
 }
