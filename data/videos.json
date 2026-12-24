@@ -1,8 +1,17 @@
 {
-  "updated_at": "2026-12-24T00:23:22Z",
+  "updated_at": "2026-12-24T11:29:44Z",
   "stale": false,
   "source": "https://www.youtube.com/feeds/videos.xml",
   "items": [
+    {
+      "id": "awrcg7qNjRM",
+      "title": "Over 100 New Mods For Weapons, Lets Test Them - Fallout 76 PTS",
+      "channel": "Smashysnow",
+      "channel_url": "https://www.youtube.com/channel/UCH8QtYgeQQog2It8WOACVZg",
+      "url": "https://www.youtube.com/watch?v=awrcg7qNjRM",
+      "thumbnail": "https://i.ytimg.com/vi/awrcg7qNjRM/mqdefault.jpg",
+      "published": "2026-12-24T04:46:29+00:00"
+    },
     {
       "id": "DS6XwNT9Wv4",
       "title": "The Crazy NEW Meta Stealth Commando Build in Fallout 76",
@@ -47,15 +56,6 @@
       "url": "https://www.youtube.com/watch?v=nRhkmpqCINQ",
       "thumbnail": "https://i.ytimg.com/vi/nRhkmpqCINQ/mqdefault.jpg",
       "published": "2026-12-22T21:49:27+00:00"
-    },
-    {
-      "id": "awrcg7qNjRM",
-      "title": "Over 100 New Mods For Weapons, Lets Test Them - Fallout 76 PTS",
-      "channel": "Smashysnow",
-      "channel_url": "https://www.youtube.com/channel/UCH8QtYgeQQog2It8WOACVZg",
-      "url": "https://www.youtube.com/watch?v=awrcg7qNjRM",
-      "thumbnail": "https://i.ytimg.com/vi/awrcg7qNjRM/mqdefault.jpg",
-      "published": "2026-12-22T18:23:43+00:00"
     },
     {
       "id": "Vo2ScYlmSIU",
@@ -328,5 +328,5 @@
       "published": "2025-05-31T19:17:54+00:00"
     }
   ],
-  "checked_at": "2026-12-24T00:23:27Z"
+  "checked_at": "2026-12-24T11:29:50Z"
 }
