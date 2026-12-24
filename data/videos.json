@@ -1,8 +1,26 @@
 {
-  "updated_at": "2026-12-23T19:00:29Z",
+  "updated_at": "2026-12-24T00:23:22Z",
   "stale": false,
   "source": "https://www.youtube.com/feeds/videos.xml",
   "items": [
+    {
+      "id": "DS6XwNT9Wv4",
+      "title": "The Crazy NEW Meta Stealth Commando Build in Fallout 76",
+      "channel": "JACKxBONE",
+      "channel_url": "https://www.youtube.com/channel/UC4P87kZD0plnv5_6wwniHCg",
+      "url": "https://www.youtube.com/watch?v=DS6XwNT9Wv4",
+      "thumbnail": "https://i.ytimg.com/vi/DS6XwNT9Wv4/mqdefault.jpg",
+      "published": "2026-12-23T23:00:18+00:00"
+    },
+    {
+      "id": "gOETCRwX7XE",
+      "title": "We Get 12 New Weapons (You Want Them) - Fallout 76",
+      "channel": "Smashysnow",
+      "channel_url": "https://www.youtube.com/channel/UCH8QtYgeQQog2It8WOACVZg",
+      "url": "https://www.youtube.com/watch?v=gOETCRwX7XE",
+      "thumbnail": "https://i.ytimg.com/vi/gOETCRwX7XE/mqdefault.jpg",
+      "published": "2026-12-23T21:35:18+00:00"
+    },
     {
       "id": "T1sCr9-yzb8",
       "title": "Over 100 New Mods For Weapons, Lets Test Them - Fallout 76 PTS",
@@ -94,15 +112,6 @@
       "published": "2026-12-18T17:29:59+00:00"
     },
     {
-      "id": "tFxIwSFoSsc",
-      "title": "Crafting The Raid Cache & Leveling Up The Cat🔥Fallout 76",
-      "channel": "Smashysnow",
-      "channel_url": "https://www.youtube.com/channel/UCH8QtYgeQQog2It8WOACVZg",
-      "url": "https://www.youtube.com/watch?v=tFxIwSFoSsc",
-      "thumbnail": "https://i.ytimg.com/vi/tFxIwSFoSsc/mqdefault.jpg",
-      "published": "2026-12-18T02:14:02+00:00"
-    },
-    {
       "id": "_r-rthgy4Mg",
       "title": "All NEW Seasonal Fish and Food Buff in Fallout 76",
       "channel": "JACKxBONE",
@@ -146,15 +155,6 @@
       "url": "https://www.youtube.com/watch?v=_Fl4kpsMhG4",
       "thumbnail": "https://i.ytimg.com/vi/_Fl4kpsMhG4/mqdefault.jpg",
       "published": "2026-12-13T19:03:37+00:00"
-    },
-    {
-      "id": "52GBCHvr9FQ",
-      "title": "The Thirst Zapper Now Shoots Fire (Insane Damage) in Fallout 76",
-      "channel": "JACKxBONE",
-      "channel_url": "https://www.youtube.com/channel/UC4P87kZD0plnv5_6wwniHCg",
-      "url": "https://www.youtube.com/watch?v=52GBCHvr9FQ",
-      "thumbnail": "https://i.ytimg.com/vi/52GBCHvr9FQ/mqdefault.jpg",
-      "published": "2026-12-10T23:00:19+00:00"
     },
     {
       "id": "gEIzCW_13KY",
@@ -328,5 +328,5 @@
       "published": "2025-05-31T19:17:54+00:00"
     }
   ],
-  "checked_at": "2026-12-23T19:00:34Z"
+  "checked_at": "2026-12-24T00:23:27Z"
 }
