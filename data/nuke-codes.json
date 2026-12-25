@@ -1,22 +1,32 @@
 {
-  "updated_at": "2026-12-24T18:45:49Z",
+  "updated_at": "2026-12-25T00:16:15Z",
   "stale": false,
   "source": "https://nukacrypt.com",
   "items": [
     {
       "silo": "Alpha",
-      "code": "61643305"
+      "code": "75272864"
     },
     {
       "silo": "Bravo",
-      "code": "87894789"
+      "code": "23462604"
     },
     {
       "silo": "Charlie",
-      "code": "95969349"
+      "code": "39049838"
     }
   ],
-  "codes_changed_at": "2026-12-18T17:04:30Z",
-  "history": [],
-  "checked_at": "2026-12-24T18:45:49Z"
+  "codes_changed_at": "2026-12-25T00:16:15Z",
+  "history": [
+    {
+      "first_seen": "2026-12-18T17:04:30Z",
+      "last_seen": "2026-12-24T18:45:49Z",
+      "codes": {
+        "Alpha": "61643305",
+        "Bravo": "87894789",
+        "Charlie": "95969349"
+      }
+    }
+  ],
+  "checked_at": "2026-12-25T00:16:15Z"
 }
