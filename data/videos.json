@@ -1,8 +1,17 @@
 {
-  "updated_at": "2026-12-25T15:45:11Z",
+  "updated_at": "2026-12-25T21:20:18Z",
   "stale": false,
   "source": "https://www.youtube.com/feeds/videos.xml",
   "items": [
+    {
+      "id": "PpgYItYEdSA",
+      "title": "Farming Raid Cache, How Many Can We Get? - Fallout 76",
+      "channel": "Smashysnow",
+      "channel_url": "https://www.youtube.com/channel/UCH8QtYgeQQog2It8WOACVZg",
+      "url": "https://www.youtube.com/watch?v=PpgYItYEdSA",
+      "thumbnail": "https://i.ytimg.com/vi/PpgYItYEdSA/mqdefault.jpg",
+      "published": "2026-12-25T17:42:58+00:00"
+    },
     {
       "id": "3tGFdNM7_Wk",
       "title": "Fallout 76 Camp Build | Subterranean Chic | Cave // Clean // Modern // Cozy // Hidden // Unique",
@@ -101,15 +110,6 @@
       "url": "https://www.youtube.com/watch?v=yiSJKAhvt2g",
       "thumbnail": "https://i.ytimg.com/vi/yiSJKAhvt2g/mqdefault.jpg",
       "published": "2026-12-19T08:37:35+00:00"
-    },
-    {
-      "id": "rOlYu3Lw3Dk",
-      "title": "Gauss Minigun Just Got a Buff! - Fallout 76",
-      "channel": "Smashysnow",
-      "channel_url": "https://www.youtube.com/channel/UCH8QtYgeQQog2It8WOACVZg",
-      "url": "https://www.youtube.com/watch?v=rOlYu3Lw3Dk",
-      "thumbnail": "https://i.ytimg.com/vi/rOlYu3Lw3Dk/mqdefault.jpg",
-      "published": "2026-12-18T21:24:10+00:00"
     },
     {
       "id": "RgdEN0vFylg",
@@ -328,5 +328,5 @@
       "published": "2025-05-31T19:17:54+00:00"
     }
   ],
-  "checked_at": "2026-12-25T15:45:16Z"
+  "checked_at": "2026-12-25T21:20:23Z"
 }
