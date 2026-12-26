@@ -1,8 +1,17 @@
 {
-  "updated_at": "2026-12-26T20:08:46Z",
+  "updated_at": "2026-12-26T23:41:21Z",
   "stale": false,
   "source": "https://www.youtube.com/feeds/videos.xml",
   "items": [
+    {
+      "id": "ygvI1GSpGtM",
+      "title": "Secret Stats Bethesda Won’t Tell You – Fallout 76",
+      "channel": "Smashysnow",
+      "channel_url": "https://www.youtube.com/channel/UCH8QtYgeQQog2It8WOACVZg",
+      "url": "https://www.youtube.com/watch?v=ygvI1GSpGtM",
+      "thumbnail": "https://i.ytimg.com/vi/ygvI1GSpGtM/mqdefault.jpg",
+      "published": "2026-12-26T21:40:21+00:00"
+    },
     {
       "id": "T1sCr9-yzb8",
       "title": "Farming Raid Cache, How Many Can We Get? - Fallout 76",
@@ -101,15 +110,6 @@
       "url": "https://www.youtube.com/watch?v=dLoaaOf9pPg",
       "thumbnail": "https://i.ytimg.com/vi/dLoaaOf9pPg/mqdefault.jpg",
       "published": "2026-12-20T17:26:14+00:00"
-    },
-    {
-      "id": "yiSJKAhvt2g",
-      "title": "An Early Look At The New Weapons In Fallout 76 PTS",
-      "channel": "Smashysnow",
-      "channel_url": "https://www.youtube.com/channel/UCH8QtYgeQQog2It8WOACVZg",
-      "url": "https://www.youtube.com/watch?v=yiSJKAhvt2g",
-      "thumbnail": "https://i.ytimg.com/vi/yiSJKAhvt2g/mqdefault.jpg",
-      "published": "2026-12-19T08:37:35+00:00"
     },
     {
       "id": "RgdEN0vFylg",
@@ -328,5 +328,5 @@
       "published": "2025-05-31T19:17:54+00:00"
     }
   ],
-  "checked_at": "2026-12-26T20:08:55Z"
+  "checked_at": "2026-12-26T23:41:29Z"
 }
