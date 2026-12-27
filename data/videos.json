@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-26T23:41:21Z",
-  "stale": true,
+  "updated_at": "2026-12-27T15:22:09Z",
+  "stale": false,
   "source": "https://www.youtube.com/feeds/videos.xml",
   "items": [
     {
-      "id": "ygvI1GSpGtM",
-      "title": "Secret Stats Bethesda Won’t Tell You – Fallout 76",
-      "channel": "Smashysnow",
-      "channel_url": "https://www.youtube.com/channel/UCH8QtYgeQQog2It8WOACVZg",
-      "url": "https://www.youtube.com/watch?v=ygvI1GSpGtM",
-      "thumbnail": "https://i.ytimg.com/vi/ygvI1GSpGtM/mqdefault.jpg",
-      "published": "2026-12-26T21:40:21+00:00"
+      "id": "ps6J6agGJOc",
+      "title": "EVERY Error in the Fallout 76 Loading Screen Survival Guide",
+      "channel": "Mister Church",
+      "channel_url": "https://www.youtube.com/channel/UClLhC8iU25BPTYM_v9HGV7g",
+      "url": "https://www.youtube.com/watch?v=ps6J6agGJOc",
+      "thumbnail": "https://i.ytimg.com/vi/ps6J6agGJOc/mqdefault.jpg",
+      "published": "2026-12-27T15:00:09+00:00"
     },
     {
       "id": "T1sCr9-yzb8",
@@ -110,6 +110,15 @@
       "url": "https://www.youtube.com/watch?v=dLoaaOf9pPg",
       "thumbnail": "https://i.ytimg.com/vi/dLoaaOf9pPg/mqdefault.jpg",
       "published": "2026-12-20T17:26:14+00:00"
+    },
+    {
+      "id": "yiSJKAhvt2g",
+      "title": "An Early Look At The New Weapons In Fallout 76 PTS",
+      "channel": "Smashysnow",
+      "channel_url": "https://www.youtube.com/channel/UCH8QtYgeQQog2It8WOACVZg",
+      "url": "https://www.youtube.com/watch?v=yiSJKAhvt2g",
+      "thumbnail": "https://i.ytimg.com/vi/yiSJKAhvt2g/mqdefault.jpg",
+      "published": "2026-12-19T08:37:35+00:00"
     },
     {
       "id": "RgdEN0vFylg",
@@ -256,15 +265,6 @@
       "published": "2026-11-10T21:42:40+00:00"
     },
     {
-      "id": "X4U2kVHEt-s",
-      "title": "BUYER BEWARE! honest atomic shop update review of the Edge of Science bundle | Fallout 76",
-      "channel": "Mister Church",
-      "channel_url": "https://www.youtube.com/channel/UClLhC8iU25BPTYM_v9HGV7g",
-      "url": "https://www.youtube.com/watch?v=X4U2kVHEt-s",
-      "thumbnail": "https://i.ytimg.com/vi/X4U2kVHEt-s/mqdefault.jpg",
-      "published": "2026-11-03T20:22:55+00:00"
-    },
-    {
       "id": "7fIcuHRUemU",
       "title": "These builds are EPIC! 5 MUST SEE Fallout 76 Camps",
       "channel": "TNG",
@@ -328,5 +328,5 @@
       "published": "2025-05-31T19:17:54+00:00"
     }
   ],
-  "checked_at": "2026-12-26T23:41:29Z"
+  "checked_at": "2026-12-27T15:22:22Z"
 }
