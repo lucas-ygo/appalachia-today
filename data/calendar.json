@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T06:39:55Z",
+  "updated_at": "2026-12-28T19:03:12Z",
   "stale": false,
   "source": "https://nukaknights.com/events-calendar.html",
   "items": [
@@ -8,13 +8,6 @@
       "start": "2026-12-15T17:00:00Z",
       "end": "2026-12-29T17:00:00Z",
       "url": "https://nukaknights.com/events/6260987344018992/holiday-scorched/",
-      "kind": "event"
-    },
-    {
-      "name": "Double XP Weekend",
-      "start": "2026-12-24T17:00:00Z",
-      "end": "2026-12-28T17:00:00Z",
-      "url": "https://nukaknights.com/events/6260987344018994/double-xp-weekend/",
       "kind": "event"
     },
     {
@@ -230,5 +223,5 @@
     "name": "Nuka Knights",
     "url": "https://nukaknights.com"
   },
-  "checked_at": "2026-12-28T06:39:57Z"
+  "checked_at": "2026-12-28T19:03:14Z"
 }
