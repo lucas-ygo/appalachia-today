@@ -1,8 +1,17 @@
 {
-  "updated_at": "2026-12-29T12:35:18Z",
+  "updated_at": "2026-12-29T22:14:25Z",
   "stale": false,
   "source": "https://www.youtube.com/feeds/videos.xml",
   "items": [
+    {
+      "id": "pWHZ5IFXRC4",
+      "title": "this is LAZY! HONEST atomic shop update review of the Quantum Bundle | Fallout 76",
+      "channel": "Mister Church",
+      "channel_url": "https://www.youtube.com/channel/UClLhC8iU25BPTYM_v9HGV7g",
+      "url": "https://www.youtube.com/watch?v=pWHZ5IFXRC4",
+      "thumbnail": "https://i.ytimg.com/vi/pWHZ5IFXRC4/mqdefault.jpg",
+      "published": "2026-12-29T21:10:10+00:00"
+    },
     {
       "id": "r6Gwojk--Cc",
       "title": "NEW Mods and Buffs for V63 Laser Carbine in Fallout 76!",
@@ -247,15 +256,6 @@
       "published": "2026-11-24T21:01:39+00:00"
     },
     {
-      "id": "nCiSDCqK-JI",
-      "title": "bethesda thanks FO76 players for 8 YEARS by locking NEW punch card machine in EXCLUSIVE FO1st bundle",
-      "channel": "Mister Church",
-      "channel_url": "https://www.youtube.com/channel/UClLhC8iU25BPTYM_v9HGV7g",
-      "url": "https://www.youtube.com/watch?v=nCiSDCqK-JI",
-      "thumbnail": "https://i.ytimg.com/vi/nCiSDCqK-JI/mqdefault.jpg",
-      "published": "2026-11-10T21:42:40+00:00"
-    },
-    {
       "id": "7fIcuHRUemU",
       "title": "These builds are EPIC! 5 MUST SEE Fallout 76 Camps",
       "channel": "TNG",
@@ -328,5 +328,5 @@
       "published": "2025-05-17T18:41:45+00:00"
     }
   ],
-  "checked_at": "2026-12-29T12:35:26Z"
+  "checked_at": "2026-12-29T22:14:33Z"
 }

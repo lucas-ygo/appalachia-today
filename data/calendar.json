@@ -1,15 +1,8 @@
 {
-  "updated_at": "2026-12-29T12:35:29Z",
+  "updated_at": "2026-12-29T22:14:37Z",
   "stale": false,
   "source": "https://nukaknights.com/events-calendar.html",
   "items": [
-    {
-      "name": "Holiday Scorched",
-      "start": "2026-12-15T17:00:00Z",
-      "end": "2026-12-29T17:00:00Z",
-      "url": "https://nukaknights.com/events/6260987344018992/holiday-scorched/",
-      "kind": "event"
-    },
     {
       "name": "Minerva (List 13)",
       "start": "2026-12-28T17:00:00Z",
@@ -223,5 +216,5 @@
     "name": "Nuka Knights",
     "url": "https://nukaknights.com"
   },
-  "checked_at": "2026-12-29T12:35:31Z"
+  "checked_at": "2026-12-29T22:14:40Z"
 }
