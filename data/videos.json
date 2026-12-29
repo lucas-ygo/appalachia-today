@@ -1,8 +1,17 @@
 {
-  "updated_at": "2026-12-28T19:03:02Z",
+  "updated_at": "2026-12-29T02:58:55Z",
   "stale": false,
   "source": "https://www.youtube.com/feeds/videos.xml",
   "items": [
+    {
+      "id": "r6Gwojk--Cc",
+      "title": "NEW Mods and Buffs for V63 Laser Carbine in Fallout 76!",
+      "channel": "JACKxBONE",
+      "channel_url": "https://www.youtube.com/channel/UC4P87kZD0plnv5_6wwniHCg",
+      "url": "https://www.youtube.com/watch?v=r6Gwojk--Cc",
+      "thumbnail": "https://i.ytimg.com/vi/r6Gwojk--Cc/mqdefault.jpg",
+      "published": "2026-12-28T23:00:29+00:00"
+    },
     {
       "id": "ps6J6agGJOc",
       "title": "EVERY Error in the Fallout 76 Loading Screen Survival Guide",
@@ -146,24 +155,6 @@
       "url": "https://www.youtube.com/watch?v=NfrwX4DHeOs",
       "thumbnail": "https://i.ytimg.com/vi/NfrwX4DHeOs/mqdefault.jpg",
       "published": "2026-12-15T21:52:04+00:00"
-    },
-    {
-      "id": "BzZ-UUalC-I",
-      "title": "The BEST Holiday Scorch Farm (50 per Event) in Fallout 76!",
-      "channel": "JACKxBONE",
-      "channel_url": "https://www.youtube.com/channel/UC4P87kZD0plnv5_6wwniHCg",
-      "url": "https://www.youtube.com/watch?v=BzZ-UUalC-I",
-      "thumbnail": "https://i.ytimg.com/vi/BzZ-UUalC-I/mqdefault.jpg",
-      "published": "2026-12-15T19:00:12+00:00"
-    },
-    {
-      "id": "D7gbnR22QKg",
-      "title": "The Ultimate .50 Cal Machine Gun Build (NEW Mods) in Fallout 76",
-      "channel": "JACKxBONE",
-      "channel_url": "https://www.youtube.com/channel/UC4P87kZD0plnv5_6wwniHCg",
-      "url": "https://www.youtube.com/watch?v=D7gbnR22QKg",
-      "thumbnail": "https://i.ytimg.com/vi/D7gbnR22QKg/mqdefault.jpg",
-      "published": "2026-12-14T23:00:22+00:00"
     },
     {
       "id": "_Fl4kpsMhG4",
@@ -326,7 +317,16 @@
       "url": "https://www.youtube.com/watch?v=3U8no63qyrA",
       "thumbnail": "https://i.ytimg.com/vi/3U8no63qyrA/mqdefault.jpg",
       "published": "2025-05-31T19:17:54+00:00"
+    },
+    {
+      "id": "PA8MZ2OJUt0",
+      "title": "This Weeks BEST CAMP BUILDS! Fallout 76 Top 5 Camps",
+      "channel": "TNG",
+      "channel_url": "https://www.youtube.com/channel/UCuFoE9Mw-ozRuah1Ue5LIhw",
+      "url": "https://www.youtube.com/watch?v=PA8MZ2OJUt0",
+      "thumbnail": "https://i.ytimg.com/vi/PA8MZ2OJUt0/mqdefault.jpg",
+      "published": "2025-05-17T18:41:45+00:00"
     }
   ],
-  "checked_at": "2026-12-28T19:03:10Z"
+  "checked_at": "2026-12-29T02:59:03Z"
 }
