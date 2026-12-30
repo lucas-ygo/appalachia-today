@@ -1,16 +1,8 @@
 {
-  "updated_at": "2026-12-30T16:07:19Z",
+  "updated_at": "2026-12-30T22:06:25Z",
   "stale": false,
   "source": "https://nukaknights.com/events-calendar.html",
   "items": [
-    {
-      "name": "Minerva (List 13)",
-      "start": "2026-12-28T17:00:00Z",
-      "end": "2026-12-30T17:00:00Z",
-      "url": "https://nukaknights.com/events/6260987344018975/minerva-list-13/",
-      "kind": "minerva",
-      "location": "Foundation"
-    },
     {
       "name": "Gold Rush and Double Mutations",
       "start": "2026-12-31T17:00:00Z",
@@ -216,5 +208,5 @@
     "name": "Nuka Knights",
     "url": "https://nukaknights.com"
   },
-  "checked_at": "2026-12-30T16:07:21Z"
+  "checked_at": "2026-12-30T22:06:27Z"
 }
